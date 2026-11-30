@@ -12,3 +12,6 @@
 
 /* parental leave */
 #pl-special-box[hidden],#pl-fallback[hidden]{display:none}#pl-error{color:#9c302b;font-weight:600}#pl-fallback{width:100%;min-height:140px;font:inherit;padding:12px}.pl-quick{margin-top:15px}
+
+/* v1.6 rent */
+.rt-quick{margin-top:12px}#rt-error{color:#9c302b;font-weight:600}#rt-fallback{width:100%;min-height:140px;font:inherit;padding:12px}#rt-fallback[hidden]{display:none}

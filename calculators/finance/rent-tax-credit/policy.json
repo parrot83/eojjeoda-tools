@@ -1,0 +1,24 @@
+{
+  "verifiedOn": "2026-11-30",
+  "status": "committee_approved_not_enacted",
+  "effectiveProposed": "2027-01-01",
+  "currentLimit": 10000000,
+  "governmentLimit": 12000000,
+  "proposedLimit": 14000000,
+  "salaryMax": 80000000,
+  "incomeMax": 70000000,
+  "lowerSalary": 55000000,
+  "lowerIncome": 45000000,
+  "standardRate": 15,
+  "preferredRate": 17,
+  "youthMin": 15,
+  "youthMax": 34,
+  "youthEnd": "2029-12-31",
+  "sources": {
+    "law": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031129747",
+    "decree": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0095&lsiSeq=286209&urlMode=lsScJoRltInfoR",
+    "nts": "https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025",
+    "release": "https://mofe.go.kr/nw/nes/detailNesDtaView.do?menuNo=4010100&searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080101",
+    "detail": "https://ksgc.co.kr/press/156791569"
+  }
+}

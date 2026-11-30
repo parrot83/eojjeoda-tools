@@ -27,3 +27,7 @@ https://parrot83.github.io/eojjeoda-tools/calculators/baby/diaper/ 신규. 공�
 ## v1.5 육아휴직 급여
 
 https://parrot83.github.io/eojjeoda-tools/calculators/welfare/parental-leave/ 신규. 2026-11-30 확인 고용보험법 시행령 제95조 및 제95조의3 기준의 2027 예상값. policy.json과 화면 안내 및 테스트를 법령 변경 시 함께 업데이트. 동일 자녀, 완전한 월 기준, 특례 공통 기간 상한 6개월 및 더 짧은 부모 기간 적용. 13~18개월 연장 자격 별도 확인. 순차 사용은 월차 기준 표시(입금 달력 아님). 실제 신청 및 자격, 일할·단기·감액은 미지원. GA4 parental_leave, 입력 금액 미전송.
+
+## v1.6 월세 세액공제
+
+https://parrot83.github.io/eojjeoda-tools/calculators/finance/rent-tax-credit/ 신규. 2026-11-30 상임위 수정안 비교용이며 미확정. 현행 1000만원 / 정부안 1200만원 / 수정안 1400만원. 2027-01-01 이후 지급분 적용 예정, 청년 17% 우대 ~2029. 일반 근로자 1인용; 주소 다른 배우자 합산, 사업자, 일할, 지방소득세 미반영. 본회의·공포 후 policy.json, 본문 상태·조건 및 테스트 갱신. GA4 rent_tax_credit; 입력값 미전송. 테스트 node tests/rent-tax-credit.test.mjs.

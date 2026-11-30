@@ -25,3 +25,5 @@ jobs:
       - run: node --check calculators/baby/diaper/calculator.mjs
       - run: node tests/parental-leave.test.mjs
       - run: node --check calculators/welfare/parental-leave/calculator.mjs
+      - run: node tests/rent-tax-credit.test.mjs
+      - run: node --check calculators/finance/rent-tax-credit/calculator.mjs

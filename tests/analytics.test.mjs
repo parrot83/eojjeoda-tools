@@ -28,3 +28,5 @@ assert.equal(eventParams('product_added','제품 이름 123'),null);
 for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change'])assert.deepEqual(eventParams(event,'diaper'),{calculator_id:'diaper'});
 
 assert.deepEqual(eventParams('calculate_result','parental_leave'),{calculator_id:'parental_leave'});
+
+for(const event of ['calculator_view','calculate_result','copy_result','share_result'])assert.deepEqual(eventParams(event,'rent_tax_credit'),{calculator_id:'rent_tax_credit'});

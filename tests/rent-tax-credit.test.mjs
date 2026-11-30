@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {estimate} from '../calculators/finance/rent-tax-credit/logic.mjs';
+const p=JSON.parse(readFileSync(new URL('../calculators/finance/rent-tax-credit/policy.json',import.meta.url),'utf8'));
+const b={salary:70000000,income:58000000,rent:1000000,months:12,qualified:true};
+const r=x=>estimate({...b,...x},p);
+assert.equal(r({}).current.credit,1500000);assert.equal(r({}).proposed.credit,1800000);
+assert.equal(r({youth:true}).proposed.credit,2040000);assert.equal(r({youth:true}).difference,540000);
+assert.equal(r({salary:55000000,income:45000000,rent:1200000}).proposed.credit,2380000);
+assert.equal(r({salary:55000000,income:45000001}).current.rate,15);
+assert.equal(r({salary:55000001,income:45000000}).current.rate,15);
+assert.equal(r({salary:80000000,income:70000000,rent:1200000}).proposed.credit,2100000);
+for(const x of [{salary:80000001},{income:70000001},{qualified:false},{salary:0}])assert.equal(r(x).proposed.credit,0);
+assert.equal(r({rent:500000}).difference,0);assert.equal(r({rent:500000,youth:true}).difference,120000);
+assert.equal(r({taxRoom:500000}).usableDifference,0);assert.equal(r({taxRoom:1600000}).usableDifference,100000);
+assert.equal(r({annualRent:9000000}).paid,9000000);assert.equal(r({months:0}).proposed.credit,0);
+assert.throws(()=>r({months:13}));assert.throws(()=>r({rent:-1}));assert.throws(()=>r({income:1.5}));
+console.log('Rent tax credit caps, youth, thresholds, tax room and validation passed');
