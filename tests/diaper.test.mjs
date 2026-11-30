@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {diaperPlan} from '../calculators/baby/diaper/logic.mjs';
+const [naver,kakao]=JSON.parse(readFileSync(new URL('../calculators/baby/diaper/presets.json',import.meta.url),'utf8')).products;
+const base={people:2,day:7,night:1,mode:'single',dayProduct:naver};
+let a=diaperPlan(base),b=diaperPlan({...base,dayProduct:kakao});
+assert.equal(a.used,480);assert.equal(a.dailyUses,16);assert.equal(Math.round(a.monthly),251467);assert.equal(Math.round(a.dailyCost),8382);assert.equal(Math.round(a.annual),3017600);assert.equal(a.items[0].bundleDays,18);assert.equal(a.orderCost,301760);
+assert.equal(b.monthly,262500);assert.equal(b.annual,3150000);assert.equal(b.items[0].bundleDays,12);assert.equal(Math.round((b.monthly-a.monthly)*12),132400);
+const split=diaperPlan({...base,mode:'split',dayProduct:{name:'낮 예시',packs:1,perPack:100,price:30000,shipping:0},nightProduct:{name:'밤 예시',packs:1,perPack:100,price:60000,shipping:0}});
+assert.equal(split.used,480);assert.equal(split.monthly,162000);assert.equal(split.annual,1944000);assert.equal(split.items[0].used,420);assert.equal(split.items[1].used,60);assert.equal(split.orderCost,210000);
+assert.equal(Math.round(diaperPlan({...base,dayProduct:{...naver,shipping:2880}}).monthly-a.monthly),4800);
+assert.equal(diaperPlan({...base,people:5}).used,1200);
+const zero=diaperPlan({...base,day:0,night:0});assert.equal(zero.monthly,0);assert.equal(zero.averageUnit,null);assert.equal(zero.items[0].bundleDays,null);
+for(const patch of [{people:0},{people:100},{day:-1},{night:1.5},{day:99},{dayProduct:{...naver,perPack:0}},{dayProduct:{...naver,price:-1}},{mode:'unknown'}])assert.throws(()=>diaperPlan({...base,...patch}));
+console.log('Diaper review prices, split plans, shipping, multi-child and validation tests passed');

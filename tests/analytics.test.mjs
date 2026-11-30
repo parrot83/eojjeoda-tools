@@ -24,3 +24,5 @@ console.log('Analytics privacy and Google tag command tests passed');
 
 for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,'dry_tissue'),{calculator_id:'dry_tissue'});
 assert.equal(eventParams('product_added','제품 이름 123'),null);
+
+for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change'])assert.deepEqual(eventParams(event,'diaper'),{calculator_id:'diaper'});
