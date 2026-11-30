@@ -15,3 +15,6 @@
 
 /* v1.6 rent */
 .rt-quick{margin-top:12px}#rt-error{color:#9c302b;font-weight:600}#rt-fallback{width:100%;min-height:140px;font:inherit;padding:12px}#rt-fallback[hidden]{display:none}
+
+/* v1.7 equal consent choices */
+.analytics-banner{max-height:calc(100vh - 24px);overflow:auto}.analytics-buttons .consent-choice{background:#fff;color:#194937;border:2px solid #176b51;font-weight:700;flex:1;min-width:112px}.analytics-buttons .consent-choice:hover{background:#e5f2e8}.analytics-banner a{font-size:inherit}[data-analytics-state]{font-size:.8rem;color:var(--muted)}

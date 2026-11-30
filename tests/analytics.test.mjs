@@ -1,32 +1,31 @@
 import assert from 'node:assert/strict';
-import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID,createGtag} from '../assets/js/analytics.mjs';
+import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID,createGtag,pageId,classifySource,campaignFields,initAnalytics,CONSENT_KEY} from '../assets/js/analytics.mjs';
 assert.equal(MEASUREMENT_ID,'G-329TV8DKJS');
-assert.deepEqual(eventParams('calculate_result','transport'),{calculator_id:'transport'});
-assert.deepEqual(eventParams('copy_result','transport'),{calculator_id:'transport'});
+const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit'];
+for(const id of ids){for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,id),{calculator_id:id});assert.deepEqual(eventParams('blog_click',id),{link_target:'naver_blog',page_id:id,calculator_id:id});}
 assert.deepEqual(eventParams('blog_click'),{link_target:'naver_blog'});
-assert.equal(eventParams('unknown','transport'),null);
-assert.equal(eventParams('calculate_result','50000'),null);
-assert.equal(safeReferrer('https://blog.naver.com/parrot962?private=1'),'https://blog.naver.com/');
-assert.equal(safeReferrer('javascript:alert(1)'),'');
+assert.deepEqual(eventParams('calculator_link','root_home','diaper'),{page_id:'root_home',calculator_id:'diaper',link_target:'diaper'});
+assert.equal(eventParams('unknown','transport'),null);assert.equal(eventParams('calculate_result','50000'),null);assert.equal(eventParams('calculator_link','root_home','salary=5000'),null);
+assert.equal(pageId('/'),'root_home');assert.equal(pageId('/eojjeoda-tools/index.html'),'tools_home');assert.equal(pageId('/eojjeoda-tools/calculators/baby/diaper'),'diaper');
+assert.equal(safeReferrer('https://blog.naver.com/parrot962?private=1'),'https://blog.naver.com/');assert.equal(safeReferrer('javascript:alert(1)'),'');
 assert.equal(canonicalLocation('https://parrot83.github.io/eojjeoda-tools/?email=x#private'),'https://parrot83.github.io/eojjeoda-tools/');
-const queue=[];
-const gtag=createGtag(queue);
-gtag('consent','default',{analytics_storage:'denied'});
-gtag('config',MEASUREMENT_ID,{send_page_view:false});
-gtag('event','calculate_result',{calculator_id:'transport'});
-assert.equal(queue.length,3);
-for(const command of queue){
- assert.equal(Object.prototype.toString.call(command),'[object Arguments]');
- assert.equal(Array.isArray(command),false);
+const base='https://parrot83.github.io/eojjeoda-tools/';
+for(const [ref,expected] of [['https://m.blog.naver.com/abc','naver_blog'],['https://search.naver.com/?query=private','naver_search'],['https://www.google.co.kr/search?q=private','google_search'],['https://parrot83.github.io/','internal'],['https://google.com.evil.test/','other_referral'],['','direct_or_unknown']])assert.equal(classifySource(ref,base),expected);
+const tagged=base+'?utm_source=naver&utm_medium=blog&utm_campaign=eojjeoda_tools&secret=abc';
+assert.equal(classifySource('',tagged),'naver_blog');assert.deepEqual(campaignFields('',tagged),{campaign_source:'naver',campaign_medium:'blog',campaign_name:'eojjeoda_tools'});assert.deepEqual(campaignFields('',base+'?utm_source=private'),{});
+const queue=[];createGtag(queue)('event','calculate_result',{calculator_id:'transport'});assert.equal(Object.prototype.toString.call(queue[0]),'[object Arguments]');
+function mock(saved=null){
+ const scripts=[],buttons=['denied','granted'].map(choice=>({dataset:{choice},addEventListener(n,f){this[n]=f;}}));
+ const element=()=>({hidden:false,textContent:'',setAttribute(){},addEventListener(n,f){this[n]=f;},querySelectorAll(){return buttons;},querySelector(){return buttons[0];},remove(){}});
+ let value=saved;const d={referrer:'https://blog.naver.com/user?private=1',title:'Test',cookie:'',createElement:element,body:{append(){},insertBefore(){}},head:{append(s){scripts.push(s);}},querySelector(){return null;},querySelectorAll(){return [];}};
+ const href=base+'calculators/baby/diaper/?salary=123&ga_debug=1',u=new URL(href);
+ const w={location:u,localStorage:{getItem(){return value;},setItem(k,v){value=v;}},addEventListener(n,f){this[n]=f;}};
+ initAnalytics(w,d);return {w,d,scripts,buttons,events:()=>w.dataLayer.map(x=>Array.from(x)).filter(x=>x[0]==='event')};
 }
-assert.deepEqual(Array.from(queue[2]),['event','calculate_result',{calculator_id:'transport'}]);
-console.log('Analytics privacy and Google tag command tests passed');
-
-for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,'dry_tissue'),{calculator_id:'dry_tissue'});
-assert.equal(eventParams('product_added','제품 이름 123'),null);
-
-for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change'])assert.deepEqual(eventParams(event,'diaper'),{calculator_id:'diaper'});
-
-assert.deepEqual(eventParams('calculate_result','parental_leave'),{calculator_id:'parental_leave'});
-
-for(const event of ['calculator_view','calculate_result','copy_result','share_result'])assert.deepEqual(eventParams(event,'rent_tax_credit'),{calculator_id:'rent_tax_credit'});
+let m=mock();assert.equal(m.scripts.length,0);m.w.eojjeodaTrack('calculate_result','diaper');assert.equal(m.events().length,0);
+m.buttons[1].click();assert.equal(m.scripts.length,1);m.w.eojjeodaTrack('calculate_result','diaper');assert.equal(m.events().length,0);m.scripts[0].load();
+assert.deepEqual(m.events().map(x=>x[1]),['page_view','calculator_view','calculate_result']);assert.equal(m.events()[0][2].entry_source,'naver_blog');assert.equal(m.events()[0][2].calculator_id,'diaper');assert(!JSON.stringify(m.w.dataLayer).includes('salary=123'));
+m.buttons[0].click();assert.equal(m.w['ga-disable-'+MEASUREMENT_ID],true);m.w.eojjeodaTrack('calculate_result','diaper');assert.equal(m.events().length,3);m.buttons[1].click();assert.equal(m.events().length,3);assert.equal(m.scripts.length,1);m.w.eojjeodaTrack('copy_result','diaper');assert.equal(m.events().length,4);
+m=mock('denied');assert.equal(m.scripts.length,0);m=mock('granted');assert.equal(m.scripts.length,1);m.buttons[0].click();m.scripts[0].load();assert.equal(m.events().length,0);
+m=mock();m.buttons[1].click();m.scripts[0].error();m.buttons[1].click();assert.equal(m.scripts.length,2);m.scripts[1].load();assert.equal(m.events().length,2);
+console.log('GA4 consent, retry, allowlist, source classification, page events and privacy tests passed');

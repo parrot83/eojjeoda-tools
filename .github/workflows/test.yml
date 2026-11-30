@@ -27,3 +27,4 @@ jobs:
       - run: node --check calculators/welfare/parental-leave/calculator.mjs
       - run: node tests/rent-tax-credit.test.mjs
       - run: node --check calculators/finance/rent-tax-credit/calculator.mjs
+      - run: node tests/seo.test.mjs
