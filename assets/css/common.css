@@ -9,3 +9,6 @@
 
 /* v1.4 diaper */
 .dp-plan{border-top:1px solid #dce5dc;margin:18px 0;padding-top:12px}.dp-plan h3{margin:0;font-size:1.2rem}.dp-quick{margin-top:12px}.dp-item{background:#f7faf7;border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}.dp-item p{margin:4px 0}.product-card{min-width:0}#dp-error{color:#9c302b;font-weight:600}#dp-fallback{width:100%;min-height:160px;font:inherit;padding:12px}#dp-fallback[hidden]{display:none}
+
+/* parental leave */
+#pl-special-box[hidden],#pl-fallback[hidden]{display:none}#pl-error{color:#9c302b;font-weight:600}#pl-fallback{width:100%;min-height:140px;font:inherit;padding:12px}.pl-quick{margin-top:15px}

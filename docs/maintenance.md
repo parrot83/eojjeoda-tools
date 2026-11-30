@@ -23,3 +23,7 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 ## v1.4 기저귀
 
 https://parrot83.github.io/eojjeoda-tools/calculators/baby/diaper/ 신규. 공통 unit-price.mjs를 재사용하는 낮·밤 분리/통합 A·B 비교. 네이버 실구매 6팩×48매 150,880원, 카카오 4팩 105,000원(48매/팩 가정 명시). 낮 7장 밤 1장은 하루 8장 분배 예시. 배송비 기본 0원, 할인 후 상품가격 입력. 월 30일 연 360일. 계산기 ID diaper. GitHub Pages는 비상업 정보 제공 목적이며 구매 링크는 블로그에서 관리. 테스트 node tests/diaper.test.mjs. 기존 Blogger 및 계산기 로직은 수정하지 않음.
+
+## v1.5 육아휴직 급여
+
+https://parrot83.github.io/eojjeoda-tools/calculators/welfare/parental-leave/ 신규. 2026-11-30 확인 고용보험법 시행령 제95조 및 제95조의3 기준의 2027 예상값. policy.json과 화면 안내 및 테스트를 법령 변경 시 함께 업데이트. 동일 자녀, 완전한 월 기준, 특례 공통 기간 상한 6개월 및 더 짧은 부모 기간 적용. 13~18개월 연장 자격 별도 확인. 순차 사용은 월차 기준 표시(입금 달력 아님). 실제 신청 및 자격, 일할·단기·감액은 미지원. GA4 parental_leave, 입력 금액 미전송.

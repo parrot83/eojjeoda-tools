@@ -23,3 +23,5 @@ jobs:
       - run: node --check calculators/baby/dry-tissue/calculator.mjs
       - run: node tests/diaper.test.mjs
       - run: node --check calculators/baby/diaper/calculator.mjs
+      - run: node tests/parental-leave.test.mjs
+      - run: node --check calculators/welfare/parental-leave/calculator.mjs

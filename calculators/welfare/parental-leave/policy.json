@@ -1,0 +1,26 @@
+{
+  "verifiedOn": "2026-11-30",
+  "basisYear": 2026,
+  "forecastYear": 2027,
+  "minimum": 700000,
+  "generalCaps": [
+    2500000,
+    2500000,
+    2500000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "laterCap": 1600000,
+  "laterRate": 0.8,
+  "specialCaps": [
+    2500000,
+    2500000,
+    3000000,
+    3500000,
+    4000000,
+    4500000
+  ],
+  "singleParentCap": 3000000,
+  "source": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260918&lsiSeq=288717&urlMode=lsInfoP"
+}
