@@ -9,5 +9,14 @@ assert.throws(()=>calculate(10000,0,true,policy));
 assert.equal(calculate(77499,1,true,policy).refund,15499);
 assert.equal(calculate(77501,1,true,policy).refund,15501);
 assert.throws(()=>calculate(1.2,1,true,policy));
-assert.throws(()=>calculate(10000,5,true,policy));
+for(const count of [5,6,10,20,99]){
+ const result=calculate(50000,count,true,policy);
+ assert.equal(result.monthly,10000*count);
+ assert.equal(result.annual,120000*count);
+ assert.equal(result.net,40000*count);
+}
+assert.throws(()=>calculate(10000,100,true,policy));
+assert.throws(()=>calculate(10000,1.5,true,policy));
+assert.throws(()=>calculate(10000,-1,true,policy));
+assert.throws(()=>calculate(10000,NaN,true,policy));
 console.log('All transport calculation tests passed');

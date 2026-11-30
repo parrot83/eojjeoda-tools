@@ -1,4 +1,4 @@
-import {calculate} from './logic.mjs';
+import {calculate} from './logic.mjs?v=1.2.1';
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ko-KR')+'원';
 const ids=['rate','fixed','refund','monthly','annual','net','gg'];
@@ -10,8 +10,12 @@ try {
  function render(){
   shareText='';$('copy-result').disabled=true;$('share-result').disabled=true;$('share-status').textContent='';$('share-fallback').hidden=true;
   const c=Number($('cost').value), n=Number($('count').value);
-  if($('cost').value===''||c>1000000||!Number.isSafeInteger(c)||c<0){
-   $('error').textContent='0~1,000,000원 사이의 정수 금액을 입력해 주세요.';
+  const invalidCost=$('cost').value===''||c>1000000||!Number.isSafeInteger(c)||c<0;
+  const invalidCount=$('count').value===''||!Number.isInteger(n)||n<1||n>99;
+  $('cost').setAttribute('aria-invalid',String(invalidCost));
+  $('count').setAttribute('aria-invalid',String(invalidCount));
+  if(invalidCost||invalidCount){
+   $('error').textContent=invalidCost?'0~1,000,000원 사이의 정수 금액을 입력해 주세요.':'자녀 수는 1~99명 사이의 정수로 입력해 주세요.';
    for(const id of ids) $(id).textContent='—';
    $('method').textContent='';$('percent').textContent='';$('bar').value=0;return;
   }
@@ -33,7 +37,8 @@ try {
  $('cost').addEventListener('change',interaction);
  $('slider').addEventListener('change',interaction);
  $('slider').addEventListener('input',()=>{$('cost').value=$('slider').value;render()});
- $('count').addEventListener('change',()=>{render();interaction()});
+ $('count').addEventListener('input',render);
+ $('count').addEventListener('change',interaction);
  $('eligible').addEventListener('change',()=>{render();interaction()});
  document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{$('cost').value=b.dataset.cost;render();interaction()}));
  $('reset').addEventListener('click',()=>{$('cost').value=50000;$('count').value=2;$('eligible').checked=true;render()});

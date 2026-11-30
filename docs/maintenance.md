@@ -11,3 +11,7 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 ## v1.2 GA4
 
 측정 ID G-329TV8DKJS. 분석 허용 후에만 Google 태그 로드. 자동 page_view 대신 canonical URL 및 referrer origin 기반 수동 page_view. 계산기 이벤트에는 calculator_id만 포함하며 blog_click에는 link_target만 포함. 입력값이나 결과는 전달하지 않는다. GA4 관리 화면에서 향상된 측정 기능 끄기(중복/추가 수집 방지), Google Signals 및 광고 개인 최적화 해제, 데이터 보관 기간(권장 2개월) 확인, Google 데이터 공유 옵션 점검. 개인정보 및 분석 안내는 실제 운영자 정보, 국외 이전 조건, 보유 기간 및 권리행사 방법에 맞춰 운영자가 검토·보완해야 한다. 실제 GA4 실시간 보고서 및 동의/철회 동작은 배포 후 브라우저에서 확인. 자동 테스트는 개인정보 파라미터 제한 및 계산 로직을 검사하며 네트워크 전송 자체는 검증하지 않는다.
+
+## v1.2.1
+
+교통비 계산기 자녀 수를 숫자 직접 입력(1~99명)으로 변경. 잘못된 입력은 결과 및 공유를 비활성화. GA4 태그 전역 gtag와 Arguments 기반 큐로 수정, 명시적인 ?ga_debug=1 접속에서만 debug_mode 활성화 및 태그 로드 상태 표시. 태그 로드 성공은 실제 이벤트 수신 성공을 보장하지 않음. 분석 동의가 있어야만 태그 로드. 실시간 보고서 또는 DebugView에서 검증.

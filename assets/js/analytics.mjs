@@ -13,6 +13,10 @@ export function safeReferrer(raw){
 export function canonicalLocation(raw){
  const u=new URL(raw);return u.origin+u.pathname;
 }
+// Google tag commands must use an Arguments object, not a regular array.
+export function createGtag(layer){
+ return function gtag(){layer.push(arguments);};
+}
 if(typeof window!=='undefined'&&typeof document!=='undefined'){
  const w=window,d=document;
  const pageTool=location.pathname.includes('/calculators/transport')?'transport':null;
@@ -21,23 +25,39 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
  try{const saved=localStorage.getItem(CONSENT_KEY);if(saved==='granted'||saved==='denied')choice=saved;}catch{}
  w[disableKey]=true;
  w.dataLayer=w.dataLayer||[];
- const gtag=(...args)=>{w.dataLayer.push(args);};
+ const gtag=w.gtag=createGtag(w.dataLayer);
+ const debug=new URLSearchParams(location.search).get('ga_debug')==='1';
+ let diagnosticStatus='분석 동의 대기';
+ let diagnostics=null;
+ function showStatus(message){
+  diagnosticStatus=message;
+  if(diagnostics)diagnostics.textContent='GA4 '+MEASUREMENT_ID+' · '+diagnosticStatus;
+ }
+ if(debug){
+  diagnostics=d.createElement('p');
+  diagnostics.setAttribute('role','status');
+  diagnostics.className='notice';
+  d.body.insertBefore(diagnostics,d.querySelector('main'));
+  showStatus(choice==='denied'?'분석 거부 상태':diagnosticStatus);
+ }
  const defaults={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
  function track(name,tool=pageTool){
   const params=eventParams(name,tool);
-  if(choice==='granted'&&started&&params)gtag('event',name,params);
+  if(choice==='granted'&&started&&params)gtag('event',name,{...params,...(debug?{debug_mode:true}:{})});
  }
  w.eojjeodaTrack=track;
  function start(){
   if(started||choice!=='granted')return;
-  started=true;w[disableKey]=false;
+  started=true;w[disableKey]=false;showStatus('Google 태그 로딩 중');
   gtag('consent','default',defaults);
   gtag('consent','update',{...defaults,analytics_storage:'granted'});
   gtag('js',new Date());
-  gtag('config',MEASUREMENT_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'eojjeoda',cookie_path:'/eojjeoda-tools/',page_location:canonicalLocation(location.href),page_referrer:safeReferrer(d.referrer)});
-  gtag('event','page_view',{page_location:canonicalLocation(location.href),page_referrer:safeReferrer(d.referrer),page_title:d.title});
+  gtag('config',MEASUREMENT_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'eojjeoda',cookie_path:'/eojjeoda-tools/',page_location:canonicalLocation(location.href),page_referrer:safeReferrer(d.referrer),...(debug?{debug_mode:true}:{})});
+  gtag('event','page_view',{page_location:canonicalLocation(location.href),page_referrer:safeReferrer(d.referrer),page_title:d.title,...(debug?{debug_mode:true}:{})});
   if(pageTool)track('calculator_view');
   const script=d.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+MEASUREMENT_ID;
+  script.addEventListener('load',()=>{if(choice==='granted')showStatus('Google 태그 로드 완료 · GA4 수신 여부는 DebugView 또는 실시간 보고서에서 확인');});
+  script.addEventListener('error',()=>{if(choice==='granted')showStatus('Google 태그 로드 실패 · 광고 차단, 네트워크 또는 브라우저 설정 확인 후 새로고침');});
   d.head.append(script);
  }
  function clearAnalyticsCookies(){
@@ -52,8 +72,8 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
   choice=value;
   try{localStorage.setItem(CONSENT_KEY,value);}catch{}
   banner.hidden=true;
-  if(value==='granted'){if(started){w[disableKey]=false;gtag('consent','update',{...defaults,analytics_storage:'granted'});}else start();return;}
-  w[disableKey]=true;
+  if(value==='granted'){if(started){w[disableKey]=false;gtag('consent','update',{...defaults,analytics_storage:'granted'});showStatus('분석 허용 복원 · 새로고침 후 확인');}else start();return;}
+  w[disableKey]=true;showStatus('분석 거부 상태');
   if(started){gtag('consent','update',defaults);clearAnalyticsCookies();}
  }
  const banner=d.createElement('section');banner.className='analytics-banner';banner.setAttribute('aria-label','선택적 방문 분석 설정');

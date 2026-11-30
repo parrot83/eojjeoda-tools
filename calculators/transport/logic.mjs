@@ -1,5 +1,5 @@
 export function calculate(cost, count, eligible, policy) {
-  if(!Number.isSafeInteger(cost)||cost<0||!Number.isInteger(count)||count<1||count>4) throw new RangeError("입력값을 확인해 주세요.");
+  if(!Number.isSafeInteger(cost)||cost<0||!Number.isInteger(count)||count<1||count>99) throw new RangeError("입력값을 확인해 주세요.");
   const rate=eligible?Math.floor(cost*policy.rate):0;
   const fixed=eligible?Math.max(0,cost-policy.threshold):0;
   const refund=Math.max(rate,fixed);
