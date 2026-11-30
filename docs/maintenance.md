@@ -7,3 +7,7 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 ## v1.1
 
 공통 마스코트 이미지, 메타/OG, canonical, sitemap, 결과 복사 및 공유, 자동 테스트 추가. GitHub Pages 브랜치 배포와 테스트는 별도 작업이므로 실패 시 배포가 자동으로 차단되지는 않음. GA4 및 검색 등록은 별도 계정 인증 필요. 계산 입력값을 분석 서비스에 전송하지 않음.
+
+## v1.2 GA4
+
+측정 ID G-329TV8DKJS. 분석 허용 후에만 Google 태그 로드. 자동 page_view 대신 canonical URL 및 referrer origin 기반 수동 page_view. 계산기 이벤트에는 calculator_id만 포함하며 blog_click에는 link_target만 포함. 입력값이나 결과는 전달하지 않는다. GA4 관리 화면에서 향상된 측정 기능 끄기(중복/추가 수집 방지), Google Signals 및 광고 개인 최적화 해제, 데이터 보관 기간(권장 2개월) 확인, Google 데이터 공유 옵션 점검. 개인정보 및 분석 안내는 실제 운영자 정보, 국외 이전 조건, 보유 기간 및 권리행사 방법에 맞춰 운영자가 검토·보완해야 한다. 실제 GA4 실시간 보고서 및 동의/철회 동작은 배포 후 브라우저에서 확인. 자동 테스트는 개인정보 파라미터 제한 및 계산 로직을 검사하며 네트워크 전송 자체는 검증하지 않는다.

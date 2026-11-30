@@ -27,18 +27,22 @@ try {
   shareText=['어쩌다 생활정보 · 청소년 교통비 환급액 계산기','월 인정 교통비(1명): '+fmt(c),'자녀 수: '+n+'명','가족 월 예상 환급: '+fmt(r.monthly),'가족 연 예상 환급: '+fmt(r.annual),'수도권 일반형 기본 기준 · 실제 지급액과 다를 수 있습니다.', 'https://parrot83.github.io/eojjeoda-tools/calculators/transport/'].join('\n');
   $('copy-result').disabled=false;$('share-result').disabled=false;
  }
+ const track=name=>window.eojjeodaTrack?.(name,'transport');
+ const interaction=()=>{if(shareText)track('calculate_result');};
  $('cost').addEventListener('input',render);
+ $('cost').addEventListener('change',interaction);
+ $('slider').addEventListener('change',interaction);
  $('slider').addEventListener('input',()=>{$('cost').value=$('slider').value;render()});
- $('count').addEventListener('change',render);
- $('eligible').addEventListener('change',render);
- document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{$('cost').value=b.dataset.cost;render()}));
+ $('count').addEventListener('change',()=>{render();interaction()});
+ $('eligible').addEventListener('change',()=>{render();interaction()});
+ document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{$('cost').value=b.dataset.cost;render();interaction()}));
  $('reset').addEventListener('click',()=>{$('cost').value=50000;$('count').value=2;$('eligible').checked=true;render()});
  async function copy(){
   if(!shareText)return;
-  try{await navigator.clipboard.writeText(shareText);$('share-status').textContent='계산 결과를 복사했습니다.';}
+  try{await navigator.clipboard.writeText(shareText);track('copy_result');$('share-status').textContent='계산 결과를 복사했습니다.';}
   catch{$('share-fallback').hidden=false;$('share-fallback').value=shareText;$('share-fallback').focus();$('share-fallback').select();$('share-status').textContent='아래 텍스트를 직접 복사해 주세요.';}
  }
  $('copy-result').addEventListener('click',copy);
- $('share-result').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});}catch(e){if(e.name!=='AbortError')await copy();}});
+ $('share-result').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});
  render();
 } catch(e) {$('error').textContent='계산기를 불러오지 못했습니다. 페이지를 새로고침해 주세요.'}

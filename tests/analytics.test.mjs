@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID} from '../assets/js/analytics.mjs';
+assert.equal(MEASUREMENT_ID,'G-329TV8DKJS');
+assert.deepEqual(eventParams('calculate_result','transport'),{calculator_id:'transport'});
+assert.deepEqual(eventParams('copy_result','transport'),{calculator_id:'transport'});
+assert.deepEqual(eventParams('blog_click'),{link_target:'naver_blog'});
+assert.equal(eventParams('unknown','transport'),null);
+assert.equal(eventParams('calculate_result','50000'),null);
+assert.equal(safeReferrer('https://blog.naver.com/parrot962?private=1'),'https://blog.naver.com/');
+assert.equal(safeReferrer('javascript:alert(1)'),'');
+assert.equal(canonicalLocation('https://parrot83.github.io/eojjeoda-tools/?email=x#private'),'https://parrot83.github.io/eojjeoda-tools/');
+console.log('Analytics privacy parameter tests passed');
