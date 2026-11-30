@@ -1,0 +1,9 @@
+{
+  "version": "2026-11-25",
+  "effectiveFrom": "2026-12-01",
+  "rate": 0.2,
+  "threshold": 62000,
+  "scope": "수도권 일반형 기본 기준",
+  "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148976499",
+  "gyeonggiQuarterCap": 60000
+}
