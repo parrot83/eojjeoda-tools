@@ -19,3 +19,5 @@ jobs:
       - run: node --check calculators/transport/calculator.mjs
       - run: node tests/analytics.test.mjs
       - run: node --check assets/js/analytics.mjs
+      - run: node tests/unit-price.test.mjs
+      - run: node --check calculators/baby/dry-tissue/calculator.mjs

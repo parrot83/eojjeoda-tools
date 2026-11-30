@@ -1,11 +1,11 @@
 // GA4: optional analytics; no external tag is loaded before opt-in.
 export const MEASUREMENT_ID='G-329TV8DKJS';
 export const CONSENT_KEY='eojjeoda-tools.analytics-consent.v1';
-const allowed=new Set(['calculator_view','calculate_result','copy_result','share_result','blog_click']);
+const allowed=new Set(['calculator_view','calculate_result','copy_result','share_result','blog_click','preset_change','product_added']);
 export function eventParams(name,tool){
  if(!allowed.has(name))return null;
  if(name==='blog_click')return {link_target:'naver_blog'};
- return tool==='transport'?{calculator_id:'transport'}:null;
+ return ['transport','dry_tissue'].includes(tool)?{calculator_id:tool}:null;
 }
 export function safeReferrer(raw){
  try{const u=new URL(raw);return ['http:','https:'].includes(u.protocol)?u.origin+'/':'';}catch{return '';}
@@ -19,7 +19,7 @@ export function createGtag(layer){
 }
 if(typeof window!=='undefined'&&typeof document!=='undefined'){
  const w=window,d=document;
- const pageTool=location.pathname.includes('/calculators/transport')?'transport':null;
+ const pageTool=location.pathname.includes('/calculators/transport')?'transport':location.pathname.includes('/calculators/baby/dry-tissue')?'dry_tissue':null;
  const disableKey='ga-disable-'+MEASUREMENT_ID;
  let choice=null,started=false;
  try{const saved=localStorage.getItem(CONSENT_KEY);if(saved==='granted'||saved==='denied')choice=saved;}catch{}

@@ -1,0 +1,56 @@
+{
+  "asOf": "2026-11-25",
+  "source": "https://sw0627.blogspot.com/p/blog-page_25.html",
+  "shops": {
+    "naver": {
+      "label": "네이버 쇼핑몰",
+      "products": [
+        {
+          "name": "메르슈 중형",
+          "quantity": 1400,
+          "price": 57510,
+          "couponPrice": 50150,
+          "usage": 2,
+          "packSize": null
+        },
+        {
+          "name": "마더케이 순면",
+          "quantity": 480,
+          "price": 50500,
+          "couponPrice": 50500,
+          "usage": 1,
+          "packSize": null
+        },
+        {
+          "name": "예꼬맘 순면",
+          "quantity": 600,
+          "price": 45800,
+          "couponPrice": 45800,
+          "usage": 1,
+          "packSize": 150
+        }
+      ]
+    },
+    "welfare": {
+      "label": "회사 복지몰",
+      "products": [
+        {
+          "name": "마더케이 순면",
+          "quantity": 800,
+          "price": 47000,
+          "couponPrice": 43240,
+          "usage": 1,
+          "packSize": null
+        },
+        {
+          "name": "예꼬맘 순면",
+          "quantity": 750,
+          "price": 41000,
+          "couponPrice": 39770,
+          "usage": 1,
+          "packSize": 150
+        }
+      ]
+    }
+  }
+}

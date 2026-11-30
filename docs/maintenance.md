@@ -15,3 +15,7 @@ GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
 ## v1.2.1
 
 교통비 계산기 자녀 수를 숫자 직접 입력(1~99명)으로 변경. 잘못된 입력은 결과 및 공유를 비활성화. GA4 태그 전역 gtag와 Arguments 기반 큐로 수정, 명시적인 ?ga_debug=1 접속에서만 debug_mode 활성화 및 태그 로드 상태 표시. 태그 로드 성공은 실제 이벤트 수신 성공을 보장하지 않음. 분석 동의가 있어야만 태그 로드. 실시간 보고서 또는 DebugView에서 검증.
+
+## v1.3
+
+기존 Blogger 건티슈 계산기(https://sw0627.blogspot.com/p/blog-page_25.html)의 2026-11-25 리뷰 가격과 사용량을 presets.json에 보존. 원본 Blogger 수정 없음. 새 도구 URL https://parrot83.github.io/eojjeoda-tools/calculators/baby/dry-tissue/. 공통 계산 모듈 assets/js/unit-price.mjs: 구매수량과 사용량의 단위를 맞춰 장당/개당/g당 및 기간 소비비용 계산. 월은 30일, 연은 360일 가정. 배송비 포함, 묶음 구매액 별도. 입력값 1~99명, 제품 최대 10개. 새로운 도구는 GA 허용 목록과 sitemap 및 홈페이지 카테고리에 등록. GA4 사용자 정의 측정기준 calculator_id를 이벤트 범위로 설정할 수 있음. 직접 입력값은 전송하지 않음. 정책 도구는 별도 유지. 테스트: node tests/unit-price.test.mjs. 브랜치 배포는 테스트와 병렬 실행이므로 테스트 실패 시 운영자가 즉시 수정하거나 되돌려야 함.
