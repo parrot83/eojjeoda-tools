@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parrot83.github.io/eojjeoda-tools/sitemap.xml

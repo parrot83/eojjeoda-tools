@@ -6,7 +6,9 @@ try {
  const response=await fetch('./policy.json');
  if(!response.ok) throw Error('정책 데이터 불러오기 실패');
  const policy=await response.json();
+ let shareText='';
  function render(){
+  shareText='';$('copy-result').disabled=true;$('share-result').disabled=true;$('share-status').textContent='';$('share-fallback').hidden=true;
   const c=Number($('cost').value), n=Number($('count').value);
   if($('cost').value===''||c>1000000||!Number.isSafeInteger(c)||c<0){
    $('error').textContent='0~1,000,000원 사이의 정수 금액을 입력해 주세요.';
@@ -22,6 +24,8 @@ try {
   $('bar').value=percent;
   $('percent').textContent='예상 환급 '+percent+'% · 실부담 '+(c?100-percent:0)+'%';
   $('slider').value=Math.min(c,200000);
+  shareText=['어쩌다 생활정보 · 청소년 교통비 환급액 계산기','월 인정 교통비(1명): '+fmt(c),'자녀 수: '+n+'명','가족 월 예상 환급: '+fmt(r.monthly),'가족 연 예상 환급: '+fmt(r.annual),'수도권 일반형 기본 기준 · 실제 지급액과 다를 수 있습니다.', 'https://parrot83.github.io/eojjeoda-tools/calculators/transport/'].join('\n');
+  $('copy-result').disabled=false;$('share-result').disabled=false;
  }
  $('cost').addEventListener('input',render);
  $('slider').addEventListener('input',()=>{$('cost').value=$('slider').value;render()});
@@ -29,5 +33,12 @@ try {
  $('eligible').addEventListener('change',render);
  document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{$('cost').value=b.dataset.cost;render()}));
  $('reset').addEventListener('click',()=>{$('cost').value=50000;$('count').value=2;$('eligible').checked=true;render()});
+ async function copy(){
+  if(!shareText)return;
+  try{await navigator.clipboard.writeText(shareText);$('share-status').textContent='계산 결과를 복사했습니다.';}
+  catch{$('share-fallback').hidden=false;$('share-fallback').value=shareText;$('share-fallback').focus();$('share-fallback').select();$('share-status').textContent='아래 텍스트를 직접 복사해 주세요.';}
+ }
+ $('copy-result').addEventListener('click',copy);
+ $('share-result').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});}catch(e){if(e.name!=='AbortError')await copy();}});
  render();
 } catch(e) {$('error').textContent='계산기를 불러오지 못했습니다. 페이지를 새로고침해 주세요.'}
