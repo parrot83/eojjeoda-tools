@@ -28,3 +28,5 @@ jobs:
       - run: node tests/rent-tax-credit.test.mjs
       - run: node --check calculators/finance/rent-tax-credit/calculator.mjs
       - run: node tests/seo.test.mjs
+      - run: node tests/salary.test.mjs
+      - run: node --check calculators/finance/salary/calculator.mjs

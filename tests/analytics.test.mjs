@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID,createGtag,pageId,classifySource,campaignFields,initAnalytics,CONSENT_KEY} from '../assets/js/analytics.mjs';
 assert.equal(MEASUREMENT_ID,'G-329TV8DKJS');
-const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit'];
+const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit','salary'];
 for(const id of ids){for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,id),{calculator_id:id});assert.deepEqual(eventParams('blog_click',id),{link_target:'naver_blog',page_id:id,calculator_id:id});}
 assert.deepEqual(eventParams('blog_click'),{link_target:'naver_blog'});
 assert.deepEqual(eventParams('calculator_link','root_home','diaper'),{page_id:'root_home',calculator_id:'diaper',link_target:'diaper'});
@@ -29,3 +29,5 @@ m.buttons[0].click();assert.equal(m.w['ga-disable-'+MEASUREMENT_ID],true);m.w.eo
 m=mock('denied');assert.equal(m.scripts.length,0);m=mock('granted');assert.equal(m.scripts.length,1);m.buttons[0].click();m.scripts[0].load();assert.equal(m.events().length,0);
 m=mock();m.buttons[1].click();m.scripts[0].error();m.buttons[1].click();assert.equal(m.scripts.length,2);m.scripts[1].load();assert.equal(m.events().length,2);
 console.log('GA4 consent, retry, allowlist, source classification, page events and privacy tests passed');
+
+assert.equal(pageId('/eojjeoda-tools/calculators/finance/salary/'),'salary');

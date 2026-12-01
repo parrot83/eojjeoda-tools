@@ -1,0 +1,60 @@
+{
+  "verifiedOn": "2026-12-01",
+  "years": {
+    "2026": {
+      "pension": 475,
+      "health": 3595,
+      "care": 1314,
+      "employment": 90,
+      "pensionFirst": [
+        400000,
+        6370000
+      ],
+      "pensionSecond": [
+        410000,
+        6590000
+      ],
+      "healthMin": 10080,
+      "healthMax": 4591740
+    },
+    "2027": {
+      "pension": 500,
+      "health": 3595,
+      "care": 1390,
+      "employment": 90,
+      "employmentProposal": 100,
+      "pensionFirst": [
+        410000,
+        6590000
+      ],
+      "pensionSecond": [
+        410000,
+        6590000
+      ],
+      "healthMin": 10080,
+      "healthMax": 4591740
+    }
+  },
+  "status": {
+    "pension": "법정 확정",
+    "health": "2026-09-08 의결",
+    "care": "2026-10-30 의결",
+    "employment": "0.9% 현행; 1% 개정안 미공포 확인 기준",
+    "limits": "2027 하반기 국민연금 및 연간 건강보험 상하한은 2026 최신값 가정",
+    "tax": "2026 현행 소득세법 기반 연간 단순 추정; 2027 개정 미반영"
+  },
+  "sources": {
+    "pension": "https://www.mohw.go.kr/menu.es?mid=a10714060000",
+    "pensionLimit": "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do?menuId=MN24001113&tab=tab5",
+    "health": "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10605040000",
+    "care": "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380579&mid=a10605040000&tag=",
+    "care2026": "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=379715&mid=a10605040000",
+    "healthLimit": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000270472",
+    "employment": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19866",
+    "employmentLaw": "https://www.law.go.kr/LSW/lsScJoRltInfoR.do?docCls=jo&joBrNo=00&joNo=0012&lsiSeq=280527",
+    "tax": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347723",
+    "credit": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1028573691",
+    "table": "https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=163623339&gubun=",
+    "hometax": "https://mob.tbht.hometax.go.kr/jsonAction.do?actionId=UTBSFAAM06F001&menuId=6001100900"
+  }
+}

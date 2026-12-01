@@ -1,11 +1,11 @@
-// v1.7 — consent-first, shared root/project analytics.
+// v1.8 — consent-first, shared root/project analytics.
 export const MEASUREMENT_ID='G-329TV8DKJS';
 export const CONSENT_KEY='eojjeoda-tools.analytics-consent.v1';
-export const VERSION='1.7';
+export const VERSION='1.8';
 const PREFIX='eojjeoda_v17';
 const ROOT='/eojjeoda-tools/';
 const HOST='parrot83.github.io';
-const tools=new Map([['calculators/transport/','transport'],['calculators/baby/dry-tissue/','dry_tissue'],['calculators/baby/diaper/','diaper'],['calculators/welfare/parental-leave/','parental_leave'],['calculators/finance/rent-tax-credit/','rent_tax_credit']]);
+const tools=new Map([['calculators/transport/','transport'],['calculators/baby/dry-tissue/','dry_tissue'],['calculators/baby/diaper/','diaper'],['calculators/welfare/parental-leave/','parental_leave'],['calculators/finance/rent-tax-credit/','rent_tax_credit'],['calculators/finance/salary/','salary']]);
 const ids=new Set(tools.values());
 const allowed=new Set(['calculator_view','calculate_result','copy_result','share_result','blog_click','preset_change','product_added','calculator_link']);
 const pageIds=new Set(['root_home','tools_home','privacy',...ids]);
