@@ -10,3 +10,5 @@ const t=calc('2027',false,{manualTax:null,gross:5000000});const family=calc('202
 assert.equal(calc('2027',false,{manualTax:74350}).first.localTax,7430);assert.equal(calc('2027',false,{exempt:200000}).taxable,2800000);
 assert.throws(()=>calc('2027',false,{family:1,children:1}));assert.throws(()=>calc('2027',false,{exempt:3000000}));assert.throws(()=>calc('2027',false,{gross:-1}));assert.throws(()=>calc('2027',false,{manualTax:0.5}));
 console.log('Salary insurance, caps, tax estimates, family and proposal scenarios passed');
+
+assert.equal(p.status.childCredit.includes('2027년 10세'),true);assert(Math.abs(calc('2027',false,{gross:5000000,family:3,children:0,manualTax:null}).annualIncomeTax-calc('2027',false,{gross:5000000,family:3,children:1,manualTax:null}).annualIncomeTax-250000)<120);

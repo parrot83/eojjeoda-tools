@@ -39,3 +39,7 @@ Root and project use analytics.mjs?v=1.7 and common.css?v=1.7, one measurement I
 ## v1.8 salary
 
 https://parrot83.github.io/eojjeoda-tools/calculators/finance/salary/ 신규. 확인 2026-12-01. 2026/2027 12개월 동일 지급 비교, 연금 상하한 반기 구분, 2027 하반기 및 건강보험 상하한 가정, 고용보험 0.9%/1% 미확정 시나리오. 소득세는 2026 현행 연간 간이 모델(공식 간이세액표 조회가 아님) 또는 월 소득세 직접 입력. 정책 업데이트 시 policy.json, logic, 설명 및 테스트 함께 검토. GA4 salary, 쿠키 접두사 및 동의 상태 기존 유지. 전체 공통 자산 v1.8, sitemap CI 검증. 인증 파일 변경 없음.
+
+### v1.8.1 salary correction
+
+Separate eligible child counts for annual simplified tax model. Statutory transition: 2026 age 9+, 2027 age 10+, not the 2026 monthly withholding table's 8–20 years. User verifies eligibility. No shared asset or root changes.

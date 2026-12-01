@@ -14,7 +14,7 @@ export function insurance(taxable,p,half,proposal=false){
  return {pension,health,care,employment,accident:0,total:pension+health+care+employment};
 }
 export function estimate({gross,exempt,family,children,manualTax=null},policy,year,proposal=false){
- int(gross,1,100000000,'월 급여');int(exempt,0,gross-1,'월 비과세');int(family,1,30,'공제 대상 가족 수');int(children,0,family-1,'8~20세 공제 대상 자녀 수');if(manualTax!==null)int(manualTax,0,gross,'월 소득세');
+ int(gross,1,100000000,'월 급여');int(exempt,0,gross-1,'월 비과세');int(family,1,30,'공제 대상 가족 수');int(children,0,family-1,'해당 연도 자녀세액공제 대상 수');if(manualTax!==null)int(manualTax,0,gross,'월 소득세');
  const p=policy.years[year];if(!p||proposal&&!p.employmentProposal)throw new RangeError('연도 또는 고용보험 조건');
  const taxable=gross-exempt,first=insurance(taxable,p,1,proposal),second=insurance(taxable,p,2,proposal),annualInsurance=(first.total+second.total)*6,annualTaxable=taxable*12;
  // Annual simplified tax model: actual estimated statutory insurance deductions, no other deductions.
