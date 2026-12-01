@@ -21,3 +21,6 @@
 
 /* v1.8 salary */
 .sa-quick{margin-top:12px}.sa-table-wrap{overflow-x:auto}.sa-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:430px}.sa-table th,.sa-table td{padding:9px 7px;text-align:right;border-bottom:1px solid #dce5dc;white-space:nowrap}.sa-table th:first-child{text-align:left}.sa-table thead{background:#e6f1e9}#sa-error{color:#9c302b;font-weight:600}#sa-fallback{width:100%;min-height:140px;font:inherit;padding:12px}#sa-fallback[hidden]{display:none}details{margin:16px 0}summary{cursor:pointer;font-weight:700}
+
+/* v1.9 scholarship */
+#sc-error{color:#9c302b;font-weight:600}#sc-fallback{width:100%;min-height:140px;font:inherit;padding:12px}#sc-fallback[hidden]{display:none}

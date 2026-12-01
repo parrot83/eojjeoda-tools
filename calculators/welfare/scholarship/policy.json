@@ -1,0 +1,62 @@
+{
+  "verifiedOn": "2026-12-01",
+  "basis": "2027학년도 1학기 신청 안내; 2027 구간별 원 단위 경곗값 추후 확정; 2학기 동일 단가 가정",
+  "mapping": {
+    "1": "ga",
+    "2": "ga",
+    "3": "ga",
+    "4": "na",
+    "5": "na",
+    "6": "na",
+    "7": "da",
+    "8": "da",
+    "9": "ra",
+    "10": "ma",
+    "basic": "basic"
+  },
+  "groups": {
+    "basic": {
+      "label": "기초·차상위",
+      "general": null,
+      "firstSecond": null,
+      "third": null
+    },
+    "ga": {
+      "label": "가",
+      "general": 3000000,
+      "firstSecond": 3050000,
+      "third": null
+    },
+    "na": {
+      "label": "나",
+      "general": 2200000,
+      "firstSecond": 2525000,
+      "third": null
+    },
+    "da": {
+      "label": "다",
+      "general": 1800000,
+      "firstSecond": 2325000,
+      "third": null
+    },
+    "ra": {
+      "label": "라",
+      "general": 500000,
+      "firstSecond": 675000,
+      "third": 1000000
+    },
+    "ma": {
+      "label": "마",
+      "general": 0,
+      "firstSecond": 0,
+      "third": 0
+    }
+  },
+  "sources": {
+    "mapping": "https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_09_07",
+    "rates2026": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105272&lev=0&m=0204",
+    "rates2027": "https://eiec.kdi.re.kr/policy/materialView.do?num=289952",
+    "multi": "https://www.kosaf.go.kr/ko/scholar.do?hmNavi=JH%2C02%2C05%2C00&pg=scholarship05_12_10",
+    "local": "https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21272"
+  }
+}

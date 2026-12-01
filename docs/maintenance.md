@@ -43,3 +43,7 @@ https://parrot83.github.io/eojjeoda-tools/calculators/finance/salary/ 신규. �
 ### v1.8.1 salary correction
 
 Separate eligible child counts for annual simplified tax model. Statutory transition: 2026 age 9+, 2027 age 10+, not the 2026 monthly withholding table's 8–20 years. User verifies eligibility. No shared asset or root changes.
+
+## v1.9 scholarship
+
+New https://parrot83.github.io/eojjeoda-tools/calculators/welfare/scholarship/; 2026/2027 equivalent brackets, announced 2027 semester caps, independent group selection, same tuition and eligibility across years, separate semester tuition/other grants. No income eligibility assessment; 2027 won thresholds pending, second semester same-conditions assumption. Regional national university additional grant and type II not calculated. GA4 scholarship, same consent/cookies, no input data transmitted. Update policy and tests after official changes. Shared asset version 1.9, root index references project sitemap.

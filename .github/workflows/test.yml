@@ -30,3 +30,5 @@ jobs:
       - run: node tests/seo.test.mjs
       - run: node tests/salary.test.mjs
       - run: node --check calculators/finance/salary/calculator.mjs
+      - run: node tests/scholarship.test.mjs
+      - run: node --check calculators/welfare/scholarship/calculator.mjs
