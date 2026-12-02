@@ -32,3 +32,5 @@ jobs:
       - run: node --check calculators/finance/salary/calculator.mjs
       - run: node tests/scholarship.test.mjs
       - run: node --check calculators/welfare/scholarship/calculator.mjs
+      - run: node tests/child-fund.test.mjs
+      - run: node --check calculators/welfare/child-fund/calculator.mjs

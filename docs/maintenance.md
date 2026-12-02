@@ -47,3 +47,7 @@ Separate eligible child counts for annual simplified tax model. Statutory transi
 ## v1.9 scholarship
 
 New https://parrot83.github.io/eojjeoda-tools/calculators/welfare/scholarship/; 2026/2027 equivalent brackets, announced 2027 semester caps, independent group selection, same tuition and eligibility across years, separate semester tuition/other grants. No income eligibility assessment; 2027 won thresholds pending, second semester same-conditions assumption. Regional national university additional grant and type II not calculated. GA4 scholarship, same consent/cookies, no input data transmitted. Update policy and tests after official changes. Shared asset version 1.9, root index references project sitemap.
+
+## v1.10 우리아이자립펀드
+
+2026-12-02 정부안 및 상임위 의결안 기준 미확정 시뮬레이터. policy.json에 출생 기준과 구간별 매칭, 자료 링크 저장. 2027년 하반기 출시 목표, 첫해 소급 미반영; 연초/연말 납입, 고정수익률, 최대 연수는 출생연도+19-시작연도, 18세 가입 경계는 보수적으로 제외. 정부지원 없는 임의가입 가정은 가입 확정 아님. GA4 child_fund, 입력값 미전송. 신규 페이지 사이트맵 검증 및 root 링크 갱신. 

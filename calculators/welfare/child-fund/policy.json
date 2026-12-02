@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-02",
+  "status": "proposal",
+  "cutoff": "2026-09-01",
+  "launchYear": 2027,
+  "annualLimit": 2000000,
+  "maxYears": 19,
+  "tiers": {
+    "low": {
+      "cap": 800000,
+      "fixed": 1200000,
+      "match": 0,
+      "grantCap": 1200000
+    },
+    "mid": {
+      "cap": 1000000,
+      "fixed": 0,
+      "match": 2,
+      "grantCap": 1000000
+    },
+    "upper": {
+      "cap": 1000000,
+      "fixed": 0,
+      "match": 1,
+      "grantCap": 1000000
+    },
+    "high": {
+      "cap": 2000000,
+      "fixed": 0,
+      "match": 0,
+      "grantCap": 0
+    }
+  },
+  "sources": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148972878",
+    "https://www.fsc.go.kr/no010101/87627?curPage=2",
+    "https://www.newsis.com/view/NISX20260930_0003809368",
+    "https://www.mt.co.kr/amp/stock/2026/10/01/2026100110190491195",
+    "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?menuNo=4010100&searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080101"
+  ]
+}

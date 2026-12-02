@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {eligibility,estimate} from '../calculators/welfare/child-fund/logic.mjs';
+const p=JSON.parse(readFileSync(new URL('../calculators/welfare/child-fund/policy.json',import.meta.url),'utf8'));
+const b={birth:'2027-01-01',startYear:2027,tier:'mid',parent:1000000,children:1,years:19,rate:6,timing:'begin'},r=x=>estimate({...b,...x},p);
+assert.equal(r({}).grant,1000000);assert.equal(r({}).principal,38000000);assert.equal(Math.round(r({}).balance/10000),7157);
+assert.equal(r({parent:250000}).grant,500000);assert.equal(r({parent:500000}).grant,1000000);assert.equal(r({tier:'low',parent:0}).grant,1200000);assert.equal(r({tier:'low',parent:800000}).annual,2000000);assert.equal(r({tier:'upper',parent:300000}).grant,300000);assert.equal(r({tier:'high',parent:2000000}).grant,0);
+assert.equal(r({birth:'2026-09-01',years:18}).kind,'support');assert.equal(r({birth:'2026-08-31',years:18}).grant,0);
+const twin=r({birth:'2025-08-01',years:17,children:2});assert.equal(twin.grant,0);assert.equal(twin.familyParent,34000000);assert.equal(twin.familyBalance,twin.balance*2);
+assert.equal(r({rate:0}).balance,38000000);assert(r({rate:-5}).profit<0);assert(r({timing:'end'}).balance<r({}).balance);
+assert.equal(eligibility('2008-01-01',2027,'mid',p).kind,'outside');
+for(const x of [{parent:1000001},{years:20},{children:0},{rate:31},{birth:'2026-02-30',years:18},{birth:'2028-01-01'}])assert.throws(()=>r(x));console.log('Child fund eligibility, tier caps, matching, annual timing, loss and twins tests passed');
