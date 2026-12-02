@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID,createGtag,pageId,classifySource,campaignFields,initAnalytics,CONSENT_KEY} from '../assets/js/analytics.mjs';
 assert.equal(MEASUREMENT_ID,'G-329TV8DKJS');
-const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit','salary','scholarship','child_fund'];
+const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit','salary','scholarship','child_fund','child_allowance'];
 for(const id of ids){for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,id),{calculator_id:id});assert.deepEqual(eventParams('blog_click',id),{link_target:'naver_blog',page_id:id,calculator_id:id});}
 assert.deepEqual(eventParams('blog_click'),{link_target:'naver_blog'});
 assert.deepEqual(eventParams('calculator_link','root_home','diaper'),{page_id:'root_home',calculator_id:'diaper',link_target:'diaper'});
@@ -35,3 +35,5 @@ assert.equal(pageId('/eojjeoda-tools/calculators/finance/salary/'),'salary');
 assert.equal(pageId('/eojjeoda-tools/calculators/welfare/scholarship/'),'scholarship');
 
 assert.equal(pageId('/eojjeoda-tools/calculators/welfare/child-fund/'),'child_fund');
+
+assert.equal(pageId('/eojjeoda-tools/calculators/welfare/child-allowance/'),'child_allowance');

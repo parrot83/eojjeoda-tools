@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-02",
+  "status": "proposal_not_enacted",
+  "governmentCutoff": "2027-07",
+  "reportedCutoff": "2027-01",
+  "legacy": {
+    "monthly": {
+      "metro": 100000,
+      "nonmetro": 105000,
+      "decline_prefer": 110000,
+      "decline_special": 120000
+    },
+    "localVoucherExtra": 10000,
+    "parent0": 1000000,
+    "parent1": 500000,
+    "first": 2000000,
+    "later": 3000000,
+    "months": 156
+  },
+  "proposal": {
+    "monthly": 200000,
+    "priorityMonthly": 300000,
+    "homeExtra": 300000,
+    "first": 10000000,
+    "second": 12000000,
+    "later": 15000000,
+    "priorityBirthExtra": 5000000,
+    "months": 156
+  },
+  "sources": {
+    "current": "https://www.mohw.go.kr/menu.es?mid=a10711030100",
+    "age": "https://www.mohw.go.kr/menu.es?mid=a10716030000",
+    "parent": "https://www.mohw.go.kr/menu.es?mid=a10711030600",
+    "birth": "https://www.mohw.go.kr/menu.es?mid=a10711020100",
+    "government": "https://m.korea.kr/briefing/pressReleaseView.do?gubun=pressRelease&newsId=156775938",
+    "bill": "https://policylens.kr/bill/PRC_BDEA8A988DB249A99D3AA578B22D1C",
+    "report": "https://view.asiae.co.kr/article/2026120210265211748"
+  }
+}

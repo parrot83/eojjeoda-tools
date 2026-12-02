@@ -34,3 +34,5 @@ jobs:
       - run: node --check calculators/welfare/scholarship/calculator.mjs
       - run: node tests/child-fund.test.mjs
       - run: node --check calculators/welfare/child-fund/calculator.mjs
+      - run: node tests/child-allowance.test.mjs
+      - run: node --check calculators/welfare/child-allowance/calculator.mjs
