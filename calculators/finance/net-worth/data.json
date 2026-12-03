@@ -1,0 +1,50 @@
+{
+  "survey": "2026년 가계금융복지조사",
+  "published": "2026-12-03",
+  "asOf": "2026-03-31",
+  "unit": "만원",
+  "verification": "official_summary_and_corroborated_reporting; original PDF/XLSX not retrieved",
+  "national": {
+    "assets": 59478,
+    "debt": 9679,
+    "net": 49799,
+    "median": 24260
+  },
+  "ages": {
+    "under40": {
+      "label": "39세 이하",
+      "assets": 33077,
+      "debt": 10284
+    },
+    "forties": {
+      "label": "40대",
+      "assets": 66315,
+      "debt": 14294
+    },
+    "fifties": {
+      "label": "50대",
+      "assets": 69918,
+      "debt": 11071
+    },
+    "sixtyPlus": {
+      "label": "60세 이상",
+      "assets": 62565,
+      "debt": 6732
+    }
+  },
+  "distribution": {
+    "under3": 56.4,
+    "atLeast10": 12.7,
+    "threshold3": 30000,
+    "threshold10": 100000
+  },
+  "sources": {
+    "official": "https://m.korea.kr/briefing/pressReleaseView.do?gubun=pressRelease&newsId=156792146&pageIndex=1&repCode=",
+    "bok": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?depth=201264&menuNo=201264&nttId=11067396&programType=newsData&relate=Y",
+    "kosis": "https://kosis.kr/serviceInfo/newContrainDataDetail.do?boardIdx=2006030&boardOrgId=101",
+    "ageAssets": "https://www.yna.co.kr/view/AKR20261203080800002",
+    "ageDebt": "https://www.yna.co.kr/amp/view/AKR20261203080800002",
+    "distribution": "https://www.ajunews.com/view/20261203111726212",
+    "crosscheck": "https://www.etoday.co.kr/news/view/2656365"
+  }
+}
