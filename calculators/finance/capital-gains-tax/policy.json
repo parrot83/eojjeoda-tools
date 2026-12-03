@@ -1,0 +1,66 @@
+{
+  "checked": "2026-12-03",
+  "status": "assembly_passage_reported_final_addenda_unverified",
+  "bill": "2223414",
+  "exemptThreshold": 1200000000,
+  "maxSaleForEnhanced": 3000000000,
+  "minResidenceForEnhanced": 10,
+  "basic": 2500000,
+  "enhanced": 25000000,
+  "holdingRate": 4,
+  "residenceRate": 4,
+  "maxYears": 10,
+  "localRate": 10,
+  "brackets": [
+    [
+      14000000,
+      6,
+      0
+    ],
+    [
+      50000000,
+      15,
+      1260000
+    ],
+    [
+      88000000,
+      24,
+      5760000
+    ],
+    [
+      150000000,
+      35,
+      15440000
+    ],
+    [
+      300000000,
+      38,
+      19940000
+    ],
+    [
+      500000000,
+      40,
+      25940000
+    ],
+    [
+      1000000000,
+      42,
+      35940000
+    ],
+    [
+      null,
+      45,
+      65940000
+    ]
+  ],
+  "sources": {
+    "billSummary": "https://www.lawsnews.co.kr/laws/2223414",
+    "voteReport": "https://www.yna.co.kr/view/AKR20261202184600001",
+    "government": "https://www.mofe.go.kr/2026/taxlaw.do",
+    "committee": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791569",
+    "effectiveDateProposal": "https://apthada.com/policies/C1_CGT_BASIC_DED_2027_GOV_BILL",
+    "nts": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=8799&mi=6530",
+    "rates": "https://sc.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7711&mi=2312",
+    "longDeduction": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7707&mi=2311"
+  }
+}

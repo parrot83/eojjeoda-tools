@@ -1,11 +1,11 @@
-// v1.12 — consent-first, shared root/project analytics.
+// v1.13 — consent-first, shared root/project analytics.
 export const MEASUREMENT_ID='G-329TV8DKJS';
 export const CONSENT_KEY='eojjeoda-tools.analytics-consent.v1';
-export const VERSION='1.12';
+export const VERSION='1.13';
 const PREFIX='eojjeoda_v17';
 const ROOT='/eojjeoda-tools/';
 const HOST='parrot83.github.io';
-const tools=new Map([['calculators/transport/','transport'],['calculators/baby/dry-tissue/','dry_tissue'],['calculators/baby/diaper/','diaper'],['calculators/welfare/parental-leave/','parental_leave'],['calculators/finance/rent-tax-credit/','rent_tax_credit'],['calculators/finance/salary/','salary'],['calculators/welfare/scholarship/','scholarship'],['calculators/welfare/child-fund/','child_fund'],['calculators/welfare/child-allowance/','child_allowance'],['calculators/welfare/childcare-fee/','childcare_fee']]);
+const tools=new Map([['calculators/transport/','transport'],['calculators/baby/dry-tissue/','dry_tissue'],['calculators/baby/diaper/','diaper'],['calculators/welfare/parental-leave/','parental_leave'],['calculators/finance/rent-tax-credit/','rent_tax_credit'],['calculators/finance/salary/','salary'],['calculators/welfare/scholarship/','scholarship'],['calculators/welfare/child-fund/','child_fund'],['calculators/welfare/child-allowance/','child_allowance'],['calculators/welfare/childcare-fee/','childcare_fee'],['calculators/finance/capital-gains-tax/','capital_gains_tax']]);
 const ids=new Set(tools.values());
 const allowed=new Set(['calculator_view','calculate_result','copy_result','share_result','blog_click','preset_change','product_added','calculator_link']);
 const pageIds=new Set(['root_home','tools_home','privacy',...ids]);
