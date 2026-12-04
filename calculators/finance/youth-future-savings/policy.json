@@ -1,0 +1,47 @@
+{
+  "checked": "2026-12-04",
+  "status": "2027 budget approved; implementation details pending",
+  "months": 36,
+  "maxMonthly": 500000,
+  "baseRate": 5,
+  "tracks": [
+    {
+      "id": "none26",
+      "label": "2026 기여금 미지급",
+      "rate": 0
+    },
+    {
+      "id": "general26",
+      "label": "2026 일반형",
+      "rate": 6
+    },
+    {
+      "id": "preferred26",
+      "label": "2026 우대형",
+      "rate": 12
+    },
+    {
+      "id": "general27",
+      "label": "2027 일반형 계획",
+      "rate": 6
+    },
+    {
+      "id": "preferred27",
+      "label": "2027 우대형 계획",
+      "rate": 15
+    },
+    {
+      "id": "regional27",
+      "label": "2027 지방 중소기업 계획",
+      "rate": 25
+    }
+  ],
+  "sources": {
+    "budget": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792200",
+    "product": "https://fsc.go.kr/no010101/87820",
+    "comparison": "https://www.fsc.go.kr/no010101/87726",
+    "kinfa": "https://www.kinfa.or.kr/financialProduct/youthFutureSavings.do",
+    "bank": "https://www.kakaobank.com/products/youthFutureSavings",
+    "leap": "https://www.kinfa.or.kr/financialProduct/youthLeapAccount.do"
+  }
+}
