@@ -1,0 +1,646 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="index,follow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6iJNi3jkSo1pMJMh1Zke7ssTqdrT8kMea3ZgI3D9tCI=' 'sha256-UtPBLjfajhG/0+32VkiTb4xwr3bmydij0UMeEuXMGF8=' 'sha256-dPDe8c6Esqg19or83Uy985JMA49cIWLjqElJQLGmIfQ=' 'sha256-WSs9aK47YP+Bt4fyizCvJLgNnqKNhdmnyGU9yNKggXM=' 'sha256-9+72+CYtFJmU00Mxl7xcdkZvJI8PjcYbv4k936L7IlQ=' 'sha256-sxrHQFGIEWvPE3o4aGV8dyqdBFI5QaKCXmfAyRe0xs4=' 'sha256-6apyizDIUhLcFY5EaIf9Br9bdqcCX4jt9FDK4KmUiT4='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><title>2026년 귀속 어쩌다 연말정산 예상 계산기</title><link rel="canonical" href="https://parrot83.github.io/eojjeoda-tools/calculators/finance/year-end-tax/"><meta name="description" content="2026년 귀속 근로소득 연말정산 제한형 예상 계산기. 두 공제 가정별 예상 정산 비교이며 실제 신고·확정 정산용이 아닙니다."><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#17263a;font-family:system-ui,sans-serif;line-height:1.55;font-size:16px}main{max-width:920px;margin:auto;padding:12px 16px 28px}header,section{background:white;border:1px solid #d7e1e9;border-radius:16px;padding:20px;margin:12px 0}h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:14px 0}h2{font-size:23px;margin:0 0 12px}p{margin:8px 0}small{display:block;font-size:14px;color:#465a6d}.flag{display:inline-block;background:#fff2d6;color:#714400;padding:6px 10px;border-radius:6px;font-weight:bold}nav{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:bold}nav span{padding:8px 10px;background:#e1e8f2;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}.field{min-width:0}label{display:block;font-weight:650;overflow-wrap:anywhere}input:not([type=checkbox]),select{display:block;width:100%;min-height:44px;border:1px solid #93a7b9;border-radius:8px;padding:9px 10px;font-size:16px;background:white;color:inherit;margin:4px 0}input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#205d85}.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;padding:4px 0}button{border:1px solid #234d71;background:#234d71;color:white;border-radius:8px;padding:10px 14px;min-height:44px;font-size:16px;font-weight:bold;cursor:pointer}button.secondary{background:white;color:#234d71}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b87912;outline-offset:2px}details,.module{border:1px solid #d9e2ec;border-radius:10px;padding:12px;margin:10px 0}summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:bold}.notice{background:#fff6e6;padding:12px;border-radius:8px;color:#624000;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.row{border:1px solid #dce3ec;border-radius:8px;padding:12px;margin:10px 0}.tile{background:#f0f5fb;padding:12px;border-radius:10px}.tile strong{display:block;font-size:22px;overflow-wrap:anywhere}.tile small{font-size:13px}dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}dt,dd{margin:0;overflow-wrap:anywhere}dd{text-align:right;font-variant-numeric:tabular-nums}#error{color:#a11d22;font-weight:bold;overflow-wrap:anywhere}[aria-invalid=true]{border:2px solid #a11d22!important}[hidden]{display:none!important}footer{font-size:14px;color:#536477;padding:12px}@media(max-width:540px){main{padding:8px 10px}header,section{padding:14px}.grid{grid-template-columns:1fr}.actions button{flex:1 1 100%}dl{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.scenario{border:1px solid #9fb0c3;border-radius:12px;padding:14px;min-width:0;background:#f6f8fb}.scenario h4{font-size:18px;margin:0 0 12px}.scenario dl{font-size:15px}.scenario dd{font-weight:650}.scenario dt:last-of-type,.scenario dd:last-child{border-top:1px solid #9fb0c3;padding-top:8px;font-weight:700}#scenarioComparison{margin:16px 0}#scenarioComparison h3{font-size:20px;margin:0 0 8px}#scenarioComparison p{font-size:15px}@media(max-width:620px){.scenario-grid{grid-template-columns:1fr}.scenario{padding:12px}}
+/* B.3 presentation only */
+.scenario-grid{align-items:start}.settlement-hero{background:#e8eef6;border-radius:10px;padding:14px;margin:0 0 12px}.settlement-hero strong{display:block;font-size:clamp(20px,4vw,27px);line-height:1.3;overflow-wrap:anywhere;margin:5px 0}.scenario dl{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.scenario dt:last-of-type,.scenario dd:last-child{border-top:0;padding-top:0;font-weight:inherit}.scenario dd:last-child{font-weight:650}#localNotice button{display:block;margin-top:8px}.result-table{padding:10px;margin:12px 0;border:1px solid #d6e1eb;border-radius:10px}.result-table h4{margin:4px 0 8px;font-size:18px}.amount-head,.amount-row{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:8px;padding:10px 6px;border-bottom:1px solid #e0e7ee;align-items:center;font-size:14px}.amount-head{font-size:13px;font-weight:700;color:#405268;background:#eef3f8}.amount-row>div{min-width:0;overflow-wrap:anywhere}.amount-cell{text-align:right;font-variant-numeric:tabular-nums}.amount-cell small{display:none}.amount-name small{font-size:12px}.amount-cell strong{font-size:14px}.result-table dl{font-size:14px}.result-table dl dd{font-weight:600}#tiles h3{font-size:20px;margin:20px 0 6px}#tiles p{font-size:15px}#excludedDetails{background:white}#excludedDetails dl{font-size:14px}.scenario details{padding:10px}#standardStatus{font-size:14px;font-weight:600}
+@media(max-width:620px){.amount-head{display:none}.amount-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 2px}.amount-name{grid-column:1/-1}.amount-cell{text-align:left}.amount-cell small{display:block;font-size:11px;line-height:1.3;margin-bottom:3px}.amount-cell strong{font-size:13px}.result-table{padding:8px}.result-table dl{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.scenario{padding:12px}.settlement-hero{padding:12px}#tiles>details{padding:9px}}
+
+.scenario dd{word-break:keep-all;overflow-wrap:break-word}
+
+/* B.4 mobile disclosure: all detail values remain available by keyboard and tap. */
+@media(max-width:620px){#tiles>details>summary,#excludedDetails>summary{font-size:15px;line-height:1.45;padding:12px 4px}#tiles>details{margin:8px 0}.scenario h4{margin-bottom:8px}.settlement-hero{margin-bottom:8px}}
+</style></head><body><main><header><span class="flag">제한형 예상 계산기 · 2026년 귀속</span><h1>어쩌다 연말정산 예상 계산기</h1><p>2026년 귀속 · 근로소득만 있는 일반 거주 근로자 대상. 이름이나 주민등록번호 등 개인 식별정보는 입력하지 마세요.</p><p class="notice">두 공제 가정의 예상 세액과 기납부세액의 차이를 비교합니다. 실제로 선택할 수 있는 공제 방식인지는 확인 중이며 어느 쪽도 추천하지 않습니다. 실제 환급액은 회사 또는 홈택스에서 확인해 주세요. 입력값은 이 페이지에서만 계산하며 새로고침 시 사라지도록 설계했습니다.</p><small>계산 기준: 2026년 12월 8일 확인한 현행 규정으로 2026년 귀속 예상액을 계산합니다. 12월 2일 국회 의결안의 변경은 미리 반영하지 않았습니다. 최종 공포 법률·부칙 및 추가 국세청 안내에 따라 재검토가 필요합니다.</small><p class="notice" id="excludedScope">대중교통·문화체육 관련 적격 카드 사용분(일반 결제수단에 포함된 경우도 포함) 또는 고향사랑기부금이 있으면 이번 제한형에서는 전체 예상 정산을 제공하지 않습니다. 실제 해당되는 금액을 0원으로 바꾸거나 다른 항목으로 옮기지 마세요. 적용례 확인 후 지원 범위를 재검토합니다.</p><details id="releaseLimitations" open><summary>예상 계산기 이용 범위와 한계</summary><p>B. 표준세액공제 가정(13만원)은 사회보험료 등 일부 특별공제와 월세 공제를 신청하지 않는다고 가정한 비교일 뿐, 실제 선택 가능한 공제 방식이나 절세 추천이 아닙니다.</p><p>지방소득세는 국세 결정세액의 10%를 원 미만 버림한 가정입니다. 정산 차액은 약 천원 단위로 표시하며, 0원이 아닌 1천원 미만 차액은 방향을 유지합니다. 실제 끝수 및 소액부징수 규칙에 따른 최종 정산액은 산출하지 않습니다.</p><p>독립 계산 및 가상 사례로 검증했으며 국세청의 최종 국세·지방세 완결 사례와는 아직 대조하지 못했습니다. 실제 공제 자격과 금액은 회사 또는 홈택스에서 확인해 주세요.</p><p>2026년 지급 월세의 세액공제 대상 지출 한도는 현행 연간 1,000만원입니다. 국회 의결안의 1,400만원 상향은 선반영하지 않았습니다. 최종 공포 및 적용 시기를 확인한 뒤 필요한 내용을 수정할 수 있습니다.</p><small>일반 거주 근로자 단일 근로소득 제한형입니다. 미지원 공제나 감면에 해당하면 계산하지 않습니다. 실제 신고·확정 정산용이 아닙니다.</small></details></header><nav aria-label="진행 단계"><span>1. 기본 정보</span><span>2. 공제 입력</span><span>3. 예상 결과</span></nav><section id="basic"><h2>1. 기본 정보</h2><label for="unit">금액 입력 단위</label><select id="unit"><option value="1">원</option><option value="10000">만원 (소수 4자리까지)</option></select><div id="basicFields" class="grid"></div><button id="preview" type="button">기본공제 미리보기</button><p id="previewResult" aria-live="polite"></p><button id="next" type="button">공제 항목으로 이동</button></section><section id="deductions"><h2>2. 공제 항목</h2><details open><summary>인적공제·연금보험료·사회보험료</summary><div id="familyFields" class="grid"></div></details><details><summary>신용카드 등 사용금액</summary><p>문화체육·대중교통 관련 적격 사용분이 없는 경우만 지원합니다. 해당 비용을 다른 결제수단 칸으로 옮기지 마세요.</p><div id="cardFields" class="grid"></div></details><details><summary>연금저축·IRP</summary><div id="pensionFields" class="grid"></div></details><div id="modules"></div><details open><summary>지원 범위 확인 (필수)</summary><p>해당되는 미지원 항목이 있으면 계산하지 않습니다. 아래에 전부 확인해야 합니다.</p><div id="checks"></div></details><div class="actions"><button id="calculate" type="button">예상 정산 비교하기</button><button id="example" type="button">가상 예시</button><button id="reset" type="button">초기화</button></div><p id="error" role="alert"></p></section><section id="result" hidden aria-live="polite"><h2 id="headline" tabindex="-1">3. 예상 정산 결과</h2><p id="settlementNotice" class="notice"></p><p id="localNotice" class="notice"></p><div id="scenarioComparison" aria-label="가정별 정산 비교"></div><div id="tiles"></div><details><summary>항목별 산식 및 적용액</summary><dl id="breakdown"></dl></details><p>표의 금액은 가정별 공제 내역이며 실제 환급액이 아닙니다. 법적 선택 가능 여부 확인 전 자동 선택하지 않습니다.</p></section><footer>근거: 국세청 2026 귀속 연말정산 안내 인쇄 24~29쪽 및 기존 검증 자료. 미지원: 대중교통·문화체육 관련 적격 카드 사용분, 고향사랑기부금, 복잡한 의료비 보전액·복수 출산, 이월·종교·우리사주·특별재난지역 기부금, 주택자금, ISA 전환, 기타 공제·감면/특례 등. 참고용 예상 계산기이며 실제 신고·확정 정산에는 사용할 수 없습니다. 적용 기준일 이후 변경사항은 공식 자료에 따라 다시 검토합니다.</footer></main><script id="releaseContract" type="application/json">{
+  "id": "PILOT003_RESTRICTED_2026_RC2",
+  "stage": "APPROVED_PUBLIC",
+  "deploymentAuthorized": true,
+  "taxYear": 2026,
+  "asOf": "2026-12-08",
+  "enginePolicySha256": "dc474442444ead3789cc4bbcb35fa7b945db508b8e4ba08130f46bc5eecccdbd",
+  "enginePolicyRole": "FROZEN_PRIVATE_ARITHMETIC_COMPATIBILITY_NOT_PUBLIC_AUTHORITY",
+  "restrictions": [
+    "NO_CULTURE_OR_TRANSIT_ELIGIBLE_SPEND_INCLUDING_ORDINARY_CARD",
+    "NO_HOMETOWN_DONATION"
+  ],
+  "comparison": "HYPOTHETICAL_NOT_RECOMMENDATION",
+  "settlement": "THOUSAND_WON_APPROXIMATION",
+  "officialCompleteCaseMatched": false,
+  "promulgatedAmendmentsVerified": false,
+  "gates": {
+    "N1": "LIMITED_COMPARISON_CANDIDATE",
+    "M1": "APPROXIMATION_CANDIDATE",
+    "M2": "LIMITED_SCOPE_REVIEWED",
+    "M3": "DISCLOSED_UNVERIFIED_OFFICIAL_CASE",
+    "deployment": "USER_APPROVED"
+  },
+  "approvalRequired": [
+    "Claude scope and release diff review",
+    "explicit user deployment authorization",
+    "reviewed actual release artifact and origin verification before blog link"
+  ],
+  "approvalRecord": {
+    "userApprovalRef": "BH-T20261206-016 | 2026-12-08 22:28 KST | 사용자 대화: PILOT-003 RC2-GM01 제한형 연말정산 예상 계산기의 최종 공개 배포를 승인합니다.",
+    "reviewRef": "https://drive.google.com/file/d/18zieCqGhKHPNWyzb4ty_Iv1JWrA5sT3L/view",
+    "candidateSha256": "bcd7f65d6e410afa30a8cb392a0ed30ab76533e88ce45e11fc7ccd0c5d42c4e7"
+  }
+}
+</script><script id="policy" type="application/json">{
+  "id": "year_end_tax_2026_wave_b_v2_0_dev",
+  "taxYear": 2026,
+  "asOf": "2026-12-08",
+  "status": "PRIVATE_REVIEW_ONLY",
+  "fullPolicyLock": false,
+  "sourceZipSha256": "564b0791216c26f1a9928f8e6603754aab64e0c2de2d2b870b276d7ef2e79b8a",
+  "earnedDeduction": {
+    "ends": [
+      5000000,
+      15000000,
+      45000000,
+      100000000
+    ],
+    "rates": [
+      70,
+      40,
+      15,
+      5,
+      2
+    ],
+    "cap": 20000000
+  },
+  "basicPerPerson": 1500000,
+  "tax": {
+    "ends": [
+      14000000,
+      50000000,
+      88000000,
+      150000000,
+      300000000,
+      500000000,
+      1000000000
+    ],
+    "rates": [
+      6,
+      15,
+      24,
+      35,
+      38,
+      40,
+      42,
+      45
+    ]
+  },
+  "earnedCredit": {
+    "split": 1300000,
+    "lowRate": 55,
+    "highBase": 715000,
+    "highRate": 30,
+    "salaryEnds": [
+      33000000,
+      70000000,
+      120000000
+    ],
+    "caps": [
+      740000,
+      660000,
+      500000,
+      200000
+    ],
+    "slopePermille": [
+      8,
+      500,
+      500
+    ]
+  },
+  "card": {
+    "thresholdPercent": 25,
+    "rates": [
+      15,
+      30,
+      30,
+      40,
+      40
+    ],
+    "salaryMaxCulture": 70000000,
+    "basicLow": [
+      3000000,
+      3500000,
+      4000000
+    ],
+    "basicHigh": [
+      2500000,
+      2750000,
+      3000000
+    ],
+    "extraLow": 3000000,
+    "extraHigh": 2000000,
+    "increase2026": 0
+  },
+  "child": {
+    "minAge": 9,
+    "excludedBirthYears": [
+      2017
+    ],
+    "first": 250000,
+    "two": 550000,
+    "additional": 400000,
+    "maxAge": 20
+  },
+  "pension": {
+    "savingCap": 6000000,
+    "combinedCap": 9000000,
+    "salaryThreshold": 55000000,
+    "lowRate": 15,
+    "highRate": 12
+  },
+  "standardCredit": 130000,
+  "localRate": 10,
+  "rounding": {
+    "status": "ASSUMPTION_NOT_STATUTORY_LOCK",
+    "description": "각 계산 단계의 원 미만 버림; 지방 결정세액도 원 미만 버림. 실제 차감징수·10원 끝수·예외 미검증."
+  },
+  "sources": {
+    "F03-F07": "소득세법 제20·47·50·51·55·59조 (RPA 2026-07-01 시행판)",
+    "F08-F09": "조특법 제126조의2 및 시행령 제121조의2 (2026-09-18/2026-12-03 시행판)",
+    "F10": "소득세법 제59조의2 및 법률 제21548호 부칙 제2조 (2026-04-21)",
+    "F11": "소득세법 제59조의3 및 제51조의3(2026-12-07 RPA 화면/본문 확보); 공적연금은 적격액 직접 입력 유지",
+    "F19": "소득세법 제52조제1항·제59조의4제9항·제61조",
+    "F20": "지방세법 제103조의13·15, 국고금관리법 제47조 및 시행령 제109조의2, 지방회계법 제55조, 소득세법 제86조 및 별지24호(1) 작성방법16번; 실제 납부/지방세 처리 미확정"
+  },
+  "reviewScope": {
+    "status": "PARTIAL_REVIEW_LOCK",
+    "auto": [
+      "earnedDeduction",
+      "basicDeduction",
+      "progressiveTax",
+      "earnedCredit",
+      "cardDeduction",
+      "ordinaryChildCredit",
+      "ordinaryPensionCredit",
+      "standardCreditComparison",
+      "localTaxEstimate"
+    ],
+    "directQualifiedInputs": [
+      "추가 인적공제액",
+      "공적연금 소득공제액",
+      "건강·장기요양·고용보험료",
+      "카드 한도용 적격 자녀등 수",
+      "기본공제 대상 자녀·손자녀 출생연도"
+    ],
+    "notSupported": [
+      "의료비",
+      "교육비",
+      "보장성보험료",
+      "월세",
+      "주택자금",
+      "기부금",
+      "출산입양",
+      "ISA 연금전환 특례",
+      "기타 소득공제·세액감면",
+      "기타소득·사업소득",
+      "일용근로",
+      "외국인 특례",
+      "21세 이상 장애인 등 연령 예외 자녀·손자녀",
+      "카드 한도 자녀등이 기본공제 자녀·손자녀 목록에 포함되지 않는 예외",
+      "혼인 세액공제",
+      "국민성장집합투자기구 등 기타 소득공제"
+    ],
+    "unresolved": [
+      "국세·지방세 실제 납부 단계 10원 끝수 및 지방소득세 소액부징수·환급 처리",
+      "2026-12-02 의결 세법 공포본·부칙 및 배포 직전 현행법",
+      "v1.2 Claude 독립 검수 279/279 Chrome PASS; v1.3 D1 및 국세 소액부징수 표시 재검수 대기",
+      "카드 자녀등 별도 자격 예외는 제한형 미지원",
+      "2026 귀속 국세청 카드 공제 공식 사례 대조 완료; 전체 결정·기납부·국세/지방세 차감 공식 사례 미확보"
+    ]
+  },
+  "validation": {
+    "maxPaidRule": "기납부 합계가 총급여를 초과하면 확인 필요(제한형 입력 안전장치, 법정 한도 아님)",
+    "requiredConfirmations": [
+      "medical",
+      "education",
+      "insurance",
+      "rent",
+      "housing",
+      "donation",
+      "birth",
+      "isa",
+      "other",
+      "family",
+      "card"
+    ]
+  },
+  "settlementReview": {
+    "nationalSmallCollectionBelow": 1000,
+    "status": "PARTIAL_REVIEW_ONLY",
+    "condition": "일반 근로소득 제한형의 양수 국세 차감 계산값 1~999원만 국세 차감징수 기재 예상 0원 별도 표시. 결정세액/원시 차감/지방세 산식 불변, 합산 정산액 미확정.",
+    "source": "소득세법 제86조제1호 및 별지 제24호서식(1) p4 작성방법16번(2026-03-20 개정)"
+  },
+  "waveA": {
+    "insurance": {
+      "cap": 1000000,
+      "normalRate": 12,
+      "disabledRate": 15
+    },
+    "rent": {
+      "grossMax": 80000000,
+      "lowGrossMax": 55000000,
+      "cap": 10000000,
+      "lowRate": 17,
+      "highRate": 15
+    },
+    "marriage": {
+      "start": 2024,
+      "end": 2026,
+      "amount": 500000
+    },
+    "birth": {
+      "amounts": [
+        300000,
+        500000,
+        700000
+      ],
+      "maxEvents": 50
+    },
+    "housingSaving": {
+      "grossMax": 70000000,
+      "depositCap": 3000000,
+      "combinedCap": 4000000,
+      "rate": 40,
+      "endYear": 2028
+    },
+    "education": {
+      "rate": 15,
+      "schoolCap": 3000000,
+      "collegeCap": 9000000,
+      "maxPeople": 50
+    },
+    "aggregateCap": 25000000,
+    "creditOrder": [
+      "earned",
+      "marriage",
+      "child",
+      "birth",
+      "insurance",
+      "education",
+      "rent",
+      "pension"
+    ],
+    "sourceMap": {
+      "insurance": {
+        "id": "G09",
+        "page": 27,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "rent": {
+        "id": "G13/F05",
+        "page": 28,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "marriage": {
+        "id": "G06",
+        "page": 26,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "birth": {
+        "id": "G07",
+        "page": 26,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "housingSaving": {
+        "id": "G04",
+        "page": 24,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "education": {
+        "id": "G11/F04",
+        "page": 27,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "aggregateCap": {
+        "id": "G03 / NTS",
+        "page": 25,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      },
+      "creditOrder": {
+        "id": "G15 / NTS",
+        "page": 29,
+        "taxYear": 2026,
+        "effective": "2026 귀속 국세청 안내 적용 범위",
+        "checked": "2026-12-08"
+      }
+    }
+  },
+  "release": {
+    "publicAllowed": false,
+    "gates": {
+      "M1": "HOLD",
+      "M2": "HOLD",
+      "M3": "HOLD",
+      "N1": "HOLD",
+      "independentWaveA": "HOLD",
+      "independentWaveB": "HOLD"
+    },
+    "mode": "PRIVATE_DEV_ONLY",
+    "display": "L1 provisional item amounts; itemized internal diagnostic only; no final settlement"
+  },
+  "waveB": {
+    "medical": {
+      "thresholdPercent": 3,
+      "otherCap": 7000000,
+      "glassesCap": 500000,
+      "postpartumCap": 2000000,
+      "rates": [
+        30,
+        20,
+        15,
+        15
+      ],
+      "maxPeople": 50,
+      "rounding": "exact fractional threshold; floor of total, provisional; component floor diagnostic"
+    },
+    "donation": {
+      "first": 100000,
+      "politicalUpper": 30000000,
+      "politicalMidRate": 15,
+      "politicalHighRate": 25,
+      "hometownMid": 200000,
+      "hometownCap": 20000000,
+      "hometownMidRate": 40,
+      "hometownHighRate": 15,
+      "generalLimitRate": 30,
+      "generalSplit": 10000000,
+      "generalLowRate": 15,
+      "generalHighRate": 30
+    },
+    "creditOrder": [
+      "earned",
+      "marriage",
+      "child",
+      "birth",
+      "insurance",
+      "medical",
+      "education",
+      "political",
+      "hometown",
+      "rent",
+      "specialDonation",
+      "generalDonation",
+      "pension"
+    ],
+    "sourceMap": {
+      "medical": "G10/NTS printed27; NTS cntntsId=7874 medical reimburse exclusion; direct source preserved",
+      "donation": "G12/F06 NTS printed28–33; restricted current-year personal eligible political/hometown ordinary/special/nonreligious only; no carryover or excess",
+      "education": "G11 NTS printed27 explicitly descendant no income/age limit"
+    }
+  }
+}
+</script><script>/* Private review only. All monetary amounts in KRW integers; no side effects. */
+(function(root){
+'use strict';
+function createEngine(p){
+ if(!p || p.status!=='PRIVATE_REVIEW_ONLY'||p.taxYear!==2026||p.fullPolicyLock!==false) throw Error('검토용 정책 불일치');
+ const max=10000000000, floor=Math.floor, min=Math.min, positive=x=>Math.max(0,x);
+ function money(x,key){if(!Number.isSafeInteger(x)||x<0||x>max)throw Error(key+': 0~100억 원 정수 입력');return x;}
+ function count(x,key,lo=0,hi=50){if(!Number.isInteger(x)||x<lo||x>hi)throw Error(key+': 범위 오류');return x;}
+ function progressive(x,ends,rates){let start=0, numerator=0;for(let i=0;i<rates.length;i++){let end=ends[i]??x;let part=positive(min(x,end)-start);numerator+=part*rates[i];if(x<=end)break;start=end;}return floor(numerator/100);}
+ function earnedDeduction(g){money(g,'총급여');return min(g,p.earnedDeduction.cap,progressive(g,p.earnedDeduction.ends,p.earnedDeduction.rates));}
+ function progressiveTax(x){money(x,'과세표준');return progressive(x,p.tax.ends,p.tax.rates);}
+ function earnedCredit(g,t){money(g,'총급여');money(t,'산출세액');const e=p.earnedCredit;let cap=e.caps[0];for(let i=0;i<3;i++){if(g>e.salaryEnds[i])cap=Math.max(e.caps[i+1],e.caps[i]-(g-e.salaryEnds[i])*e.slopePermille[i]/1000);}let raw=t<=e.split?t*e.lowRate/100:e.highBase+(t-e.split)*e.highRate/100;return floor(min(t,raw,cap));}
+ function cardDeduction(g,spend,n){money(g,'총급여');count(n,'카드 자녀등');if(!Array.isArray(spend)||spend.length!==5)throw Error('카드 사용액 5개 필요');spend.forEach((v,i)=>money(v,'카드 '+i));const c=p.card, low=g<=c.salaryMaxCulture;if(!low&&spend[2]!==0)throw Error('7천만원 초과: 문화비를 실제 결제수단에 포함하고 문화비 칸은 0');let threshold=g*c.thresholdPercent, weighted=0; // amounts in hundredths of a won, threshold same scale
+ for(let i=0;i<5;i++){const scaled=spend[i]*100, cut=min(threshold,scaled);weighted+=(scaled-cut)*c.rates[i];threshold-=cut;}
+ const raw= floor(weighted/10000);const base=(low?c.basicLow:c.basicHigh)[min(n,2)];const eligible=floor((spend[3]*c.rates[3]+spend[4]*c.rates[4]+(low?spend[2]*c.rates[2]:0))/100);const extra=min(low?c.extraLow:c.extraHigh,eligible,positive(raw-base));return {raw,base,extra,amount:min(raw,base)+extra};}
+ function childCredit(years){if(!Array.isArray(years)||years.length>50)throw Error('적격 자녀·손자녀 입력 오류');let n=0;for(const y of years){count(y,'출생연도',1900,p.taxYear);if(p.taxYear-y>p.child.maxAge)throw Error('21세 이상 자녀·손자녀의 장애인 등 연령 예외는 제한형 미지원');if(p.taxYear-y>=p.child.minAge&&!p.child.excludedBirthYears.includes(y))n++;}return n===0?0:n===1?p.child.first:p.child.two+(n-2)*p.child.additional;}
+ function pensionCredit(g,s,r){money(g,'총급여');money(s,'연금저축');money(r,'IRP');const q=p.pension;return floor(min(q.combinedCap,min(s,q.savingCap)+r)*(g<=q.salaryThreshold?q.lowRate:q.highRate)/100);}
+ function calculate(i){if(i.eligible!==true)throw Error('지원 범위와 입력 자격 확인 필요');if(!i.confirmations||!p.validation.requiredConfirmations.every(k=>i.confirmations[k]===true))throw Error('미지원 항목별 해당 없음 및 가족·카드 자격 확인 필요');const g=money(i.gross,'총급여');const n=count(i.people,'기본공제 인원',1);const children=i.childYears;if(!Array.isArray(children))throw Error('자녀·손자녀 출생연도 배열 입력 오류');if(children.length>n-1)throw Error('자녀·손자녀 수가 기본공제 인원을 초과');count(i.cardChildren,'카드 자녀등');const child=childCredit(children);if(i.cardChildren>children.length)throw Error('제한형: 카드 자녀등은 입력한 적격 자녀·손자녀 수 이내만 지원');const publicPension=money(i.publicPension,'적격 공적연금 공제액'), social=money(i.social,'적격 특별소득공제 보험료'), extraPersonal=money(i.extraPersonal,'적격 추가 인적공제액');if(extraPersonal>n*3000000+1000000)throw Error('추가 인적공제액 확인');const paidN=i.paidN===null?null:money(i.paidN,'기납부 국세'),paidL=i.paidL===null?null:money(i.paidL,'기납부 지방세');if((paidN??0)+(paidL??0)>g)throw Error('기납부세액 합계가 총급여를 초과합니다. 입력 단위와 원천징수영수증을 확인하세요');const ed=earnedDeduction(g), income=g-ed, personal=min(income,n*p.basicPerPerson+extraPersonal), card=cardDeduction(g,i.card,i.cardChildren), pension=pensionCredit(g,i.saving,i.irp);
+ function path(useSocial){let base=positive(income-personal-publicPension-card.amount-(useSocial?social:0)), tax=progressiveTax(base), earned=earnedCredit(g,tax), standard=useSocial?0:p.standardCredit, national=positive(tax-earned-child-pension-standard),local=floor(national*p.localRate/100);return {mode:useSocial?'special':'standard',base,tax,earned,standard,national,local,total:national+local};}
+ const special=path(true), standard=path(false), best=social>0&&special.total<=standard.total?special:standard;return {gross:g,earnedDeduction:ed,income,personal,card,child,pension,special,standard,best,netN:paidN===null?null:best.national-paidN,netL:paidL===null?null:best.local-paidL,net:paidN===null||paidL===null?null:best.total-paidN-paidL};}
+ return Object.freeze({earnedDeduction,progressiveTax,earnedCredit,cardDeduction,childCredit,pensionCredit,calculate});
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createEngine};else root.createEngine=createEngine;
+})(globalThis);
+</script><script>/* PRIVATE_DEV_ONLY. No external IO. Frozen legacy engine is loaded separately. */
+(function(root){'use strict';
+const legacyFactory=typeof module!=='undefined'&&module.exports?require('./legacy.js').createEngine:root.createEngine;
+function createWaveAEngine(p){
+ if(!p||p.taxYear!==2026||p.status!=='PRIVATE_REVIEW_ONLY'||p.fullPolicyLock!==false||p.release?.publicAllowed!==false||p.release?.mode!=='PRIVATE_DEV_ONLY'||!['M1','M2','M3','N1','independentWaveA'].every(k=>p.release.gates[k]==='HOLD'))throw Error('정책/공개 게이트 불일치');
+ const old=legacyFactory(p),w=p.waveA,MAX=10000000000;
+ const money=(x,k)=>{if(!Number.isSafeInteger(x)||x<0||x>MAX)throw Error(k+': 0~100억 원 정수 입력');return x;};
+ const need=(v,k)=>{if(v!==true)throw Error(k+': 자격 확인 필요');};
+ const obj=(v,k)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error(k+' 입력 오류');return v;};
+ const rate=(a,r)=>Math.floor(a*r/100);
+ const zero=()=>({insurance:{normal:0,disabled:0},rent:{amount:0},marriage:{claim:false},birth:{events:[]},housingSaving:{amount:0},education:{people:[]}});
+ function insurance(x){obj(x,'보험료');const n=money(x.normal,'일반 보험료'),d=money(x.disabled,'장애인 전용 보험료');if(n)need(x.normalEligible,'일반 보험료 적격 피보험자·본인 납입');if(d)need(x.disabledEligible,'장애인 전용 보험료 적격 피보험자·수익자');if(n&&d)need(x.noOverlap,'보험료 중복 제외');const a=rate(Math.min(n,w.insurance.cap),w.insurance.normalRate),b=rate(Math.min(d,w.insurance.cap),w.insurance.disabledRate);return {normal:a,disabled:b,amount:a+b};}
+ function rent(g,x){money(g,'총급여');obj(x,'월세');const a=money(x.amount,'월세액');if(!a)return 0;if(g>w.rent.grossMax)throw Error('월세: 총급여 8천만원 초과');for(const [k,label] of [['noHome','무주택 세대'],['householdHead','본인 세대주(이 개발본은 세대원·주말부부 미지원)'],['homeEligible','적격 주택'],['addressMatch','계약서·주민등록 주소 일치'],['paidBySelf','본인 적격 지급분 및 계약 요건'],['noSpouseClaim','배우자 별도 월세 공제 없음'],['incomeEligible','종합소득금액 요건 충족']])need(x[k],'월세 '+label);return rate(Math.min(a,w.rent.cap),g<=w.rent.lowGrossMax?w.rent.lowRate:w.rent.highRate);}
+ function marriage(x){obj(x,'혼인');if(typeof x.claim!=='boolean')throw Error('혼인 여부 입력');if(!x.claim)return 0;if(x.year!==p.taxYear||x.year<w.marriage.start||x.year>w.marriage.end)throw Error('혼인: 해당 귀속연도 신고분만 지원');need(x.firstClaim,'혼인 생애 최초 공제');need(x.eligible,'혼인 거주자 요건');return w.marriage.amount;}
+ function birth(x){obj(x,'출산·입양');if(!Array.isArray(x.events)||x.events.length>w.birth.maxEvents)throw Error('출산·입양 목록 오류');let seen=new Set(),sum=0;for(const v of x.events){obj(v,'출산·입양');if(v.year!==p.taxYear||!Number.isInteger(v.order)||v.order<1||v.order>50||seen.has(v.order))throw Error('출산·입양: 해당 연도 및 중복 없는 순서 1~50');if(!['birth','adoption'].includes(v.type))throw Error('출산·입양 유형 확인');need(v.eligible,'출산·입양 공제 대상 자녀 및 중복 제외');seen.add(v.order);sum+=w.birth.amounts[Math.min(v.order,3)-1];}return sum;}
+ function housingSaving(g,x){money(g,'총급여');obj(x,'청약');const a=money(x.amount,'주택청약종합저축 납입액');if(!a)return 0;if(g>w.housingSaving.grossMax)throw Error('주택청약: 총급여 7천만원 초과');need(x.noHome,'주택청약 무주택 세대');if(!['head','spouse'].includes(x.role))throw Error('주택청약: 세대주 또는 배우자만');need(x.eligible,'본인 명의 적격 주택청약종합저축 및 증빙');need(x.noHousingLoan,'주택자금 공제 없음');return Math.min(w.housingSaving.combinedCap,rate(Math.min(a,w.housingSaving.depositCap),w.housingSaving.rate));}
+ function education(x){obj(x,'교육비');if(!Array.isArray(x.people)||x.people.length>w.education.maxPeople)throw Error('교육비 대상 최대 50명');const seen=new Set();let total=0,rows=[],selfCount=0;for(const v of x.people){obj(v,'교육비 대상');if(typeof v.id!=='string'||!/^[A-Za-z0-9_-]{1,20}$/.test(v.id)||seen.has(v.id))throw Error('교육비: 중복 없는 익명 대상 ID 필요');seen.add(v.id);const a=money(v.amount,'교육비 적격 지출');if(!['preschool','school','college','self','special'].includes(v.type))throw Error('교육비: 미지원 대상 유형');if(!['self','descendant','spouse','sibling','ascendant','other'].includes(v.relation))throw Error('교육비: 관계 확인');if((v.type==='self')!==(v.relation==='self')&&v.type!=='special')throw Error('교육비: 본인 유형과 관계 불일치');if(v.relation==='ascendant'&&v.type!=='special')throw Error('직계존속 일반 교육비 미지원');if(v.relation==='other')throw Error('교육비 기타 관계 미지원(특수교육 포함; 명시적 관계만 지원)');if(v.relation==='self'&&++selfCount>1)throw Error('교육비: 본인 교육비는 한 행에 합산');if(v.relation==='self'&&v.type==='special')throw Error('본인 특수교육 중복 방지: 본인 유형에 적격액 합산');// 2026 NTS p27: descendant income/age exemption; structural checks still apply to zero rows.
+ if(a){need(v.eligible,'교육비 대상·적격 지출·중복공제 제외');if(v.type==='special')need(v.disabledSpecial,'장애인 특수교육 적격 확인');if(['spouse','sibling'].includes(v.relation)&&v.type!=='special')need(v.incomeEligible,'교육비 배우자·형제자매 소득요건');}
+ const cap=v.type==='college'?w.education.collegeCap:['preschool','school'].includes(v.type)?w.education.schoolCap:MAX;const eligible=Math.min(a,cap);total+=eligible;rows.push({id:v.id,eligible});}
+ // sum qualified expenses before floor, not separate per-person rate floors
+ return {rows,eligible:total,amount:rate(total,w.education.rate)};}
+ function aggregate(card,housing){money(card,'카드 공제액');money(housing,'청약 공제액');return {raw:card+housing,amount:Math.min(card+housing,w.aggregateCap),excess:Math.max(0,card+housing-w.aggregateCap)};}
+ function allocate(tax,credits){money(tax,'산출세액');let remaining=tax;const rows=[];for(const k of w.creditOrder){const nominal=money(credits[k]??0,k),applied=Math.min(remaining,nominal);remaining-=applied;rows.push({key:k,nominal,applied,unused:nominal-applied});}return {remaining,rows};}
+ function calculate(i,newInputs=zero()){
+ const x=obj(newInputs,'Wave A'),g=money(i.gross,'총급여');for(const k of Object.keys(zero()))if(!Object.hasOwn(x,k))throw Error(k+': 명시적 입력 필요');
+ const ins=insurance(x.insurance),r=rent(g,x.rent),m=marriage(x.marriage),b=birth(x.birth),h=housingSaving(g,x.housingSaving),ed=education(x.education);
+ const baseline=old.calculate(i); // unchanged legacy validation and compatibility; confirmations mean remaining unsupported cases excluded by adapter
+ const active= x.insurance.normal>0||x.insurance.disabled>0||x.rent.amount>0||x.marriage.claim||x.birth.events.length>0||x.housingSaving.amount>0||x.education.people.some(v=>v.amount>0);
+ if(!active)return baseline; // exact D3 API contract, private legacy diagnostic only
+ const ag=aggregate(baseline.card.amount,h),base=Math.max(0,baseline.income-baseline.personal-i.publicPension-i.social-ag.amount),tax=old.progressiveTax(base),earned=old.earnedCredit(g,tax);
+ const allocation=allocate(tax,{earned,marriage:m,child:baseline.child,birth:b,insurance:ins.amount,education:ed.amount,rent:r,pension:baseline.pension});
+ return {status:'PRIVATE_ITEMIZED_PATH_ONLY',gross:g,earnedDeduction:baseline.earnedDeduction,income:baseline.income,personal:baseline.personal,card:baseline.card,child:baseline.child,pension:baseline.pension,waveA:{insurance:ins,rent:r,marriage:m,birth:b,housingSaving:h,education:ed},aggregate:ag,itemized:{base,tax,earned,standard:0,allocation,national:allocation.remaining},standard:null,best:null,netN:null,netL:null,net:null,hold:['N1','M1','M2','M3','independentWaveA']};
+ }
+ return Object.freeze({zero,insurance,rent,marriage,birth,housingSaving,education,aggregate,allocate,calculate,legacy:old});
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createWaveAEngine};else root.createWaveAEngine=createWaveAEngine;
+})(globalThis);
+</script><script>/* Wave B restricted private calculator; exact hundredths for medical threshold. No IO. */
+(function(root){'use strict';
+const factory=typeof module!=='undefined'&&module.exports?require('./wave-a.js').createWaveAEngine:root.createWaveAEngine;
+function createWaveBEngine(p){
+ if(!p.waveB||p.release?.gates?.independentWaveB!=='HOLD')throw Error('Wave B 검토 정책 불일치');
+ const a=factory(p),w=p.waveB,MAX=10000000000;
+ const money=(v,k)=>{if(!Number.isSafeInteger(v)||v<0||v>MAX)throw Error(k+': 0~100억 원 정수');return v;};
+ const need=(x,k)=>{if(x!==true)throw Error(k+': 자격 확인 필요');};
+ const object=(v,k)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error(k+' 입력 오류');return v;};
+ const zeroB=()=>({medical:{people:[]},donation:{political:0,hometown:0,general:0,special:0}});
+ // Each scaled unit = 1/100 won; exact rational threshold, exact numerator, floor only total.
+ function medicalGroups(gross,groups){money(gross,'총급여');if(!Array.isArray(groups)||groups.length!==4)throw Error('의료비 4그룹');let scaled=groups.map((v,j)=>money(v,'의료비 그룹 '+j)*100);const threshold=gross*w.medical.thresholdPercent;const [aa,bb,cc,dd]=scaled;let branch=dd>=threshold?'가':cc+dd>=threshold?'나':bb+cc+dd>=threshold?'다':aa+bb+cc+dd>=threshold?'라':'없음';let rem=threshold;for(let j=3;j>=0;j--){const used=Math.min(rem,scaled[j]);scaled[j]-=used;rem-=used;}scaled[3]=Math.min(scaled[3],w.medical.otherCap*100);const [x,y,z,t]=scaled;const parts=[x*w.medical.rates[0],y*w.medical.rates[1],(z+t)*w.medical.rates[2]];const numerator=parts.reduce((s,v)=>s+v,0);return {branch,thresholdHundredths:threshold,targetsHundredths:scaled,creditNumerator:numerator,amount:Math.floor(numerator/10000),componentFloor:parts.reduce((s,v)=>s+Math.floor(v/10000),0)};}
+ function medical(gross,input){object(input,'의료비');if(!Array.isArray(input.people)||input.people.length>w.medical.maxPeople)throw Error('의료비: 최대 50행');let totals=[0,0,0,0],seen=new Set(),ordinary=new Set(),groupKeys=new Set(),rows=[];for(const v of input.people){object(v,'의료비 행');if(typeof v.id!=='string'||!/^[A-Za-z0-9_-]{1,20}$/.test(v.id)||!['a','b','c','d'].includes(v.group))throw Error('의료비 익명 ID/유형 확인');let key=v.id+':'+v.group;if(groupKeys.has(key))throw Error('의료비 동일인 동일 유형 한 행');groupKeys.add(key);const index=['a','b','c','d'].indexOf(v.group),paid=money(v.paid,'의료비 지출'),refund=money(v.refund,'의료비 보전액'),glasses=money(v.glasses,'안경 순적격액'),postpartum=money(v.postpartum,'산후조리원 순적격액');if(refund>paid)throw Error('의료비 보전액이 지출보다 큼');if(index<2&&(glasses||postpartum))throw Error('의료비 안경/조리원은 일반 그룹만');if(index>=2){if(ordinary.has(v.id))throw Error('의료비 동일인의 c/d 중복');ordinary.add(v.id);}if(paid||glasses||postpartum){need(v.eligible,'의료비 대상·근로기간·적격 본인 지급');need(v.noOverlap,'의료비 실손·지원·중복 차감 및 분류 확인');if(index<3)need(v.groupEligible,'의료비 그룹 자격');if(postpartum)need(v.oneBirth,'의료비 산후조리원 해당 출산 1회 확인');}const net=paid-refund+Math.min(glasses,w.medical.glassesCap)+Math.min(postpartum,w.medical.postpartumCap);totals[index]+=net;money(totals[index],'의료비 그룹 합계');rows.push({id:v.id,group:v.group,net});}return {...medicalGroups(gross,totals),groups:totals,rows};}
+ function donation(income,input){money(income,'근로소득금액');object(input,'기부금');const q=w.donation;const pol=money(input.political,'정치자금'),home=money(input.hometown,'고향사랑'),special=money(input.special,'특례기부금'),general=money(input.general,'일반 비종교 기부금');if(pol||home||special||general){need(input.eligible,'기부금 당기 적격 영수증·본인 지급');need(input.noCarryover,'기부금 이월·미지원 유형 없음');need(input.ordinaryOnly,'기부금 특별재난·종교·우리사주 제외');}let rem=income; if(pol>rem)throw Error('기부금 정치자금 한도 초과: 이 개발본 미지원');rem-=pol;if(home>Math.min(rem,q.hometownCap))throw Error('기부금 고향사랑 한도 초과');rem-=home;if(special>rem)throw Error('기부금 특례 한도 초과');rem-=special;const generalCap=Math.floor(rem*q.generalLimitRate/100);if(general>generalCap)throw Error('기부금 일반 한도 초과·이월 미지원');const first=x=>Math.floor(Math.min(x,q.first)*100/110);const political=first(pol)+Math.floor(Math.max(0,Math.min(pol,q.politicalUpper)-q.first)*q.politicalMidRate/100)+Math.floor(Math.max(0,pol-q.politicalUpper)*q.politicalHighRate/100);const hometown=first(home)+Math.floor(Math.max(0,Math.min(home,q.hometownMid)-q.first)*q.hometownMidRate/100)+Math.floor(Math.max(0,home-q.hometownMid)*q.hometownHighRate/100);const generalTax=x=>Math.floor(Math.min(x,q.generalSplit)*q.generalLowRate/100)+Math.floor(Math.max(0,x-q.generalSplit)*q.generalHighRate/100);const specialCredit=generalTax(special),generalCredit=generalTax(special+general)-specialCredit;return {political,hometown,special:specialCredit,general:generalCredit,amount:political+hometown+specialCredit+generalCredit,generalCap,eligible:{political:pol,hometown:home,special,general}};}
+ function calculate(base,wa=a.zero(),wb=zeroB()) {object(wb,'Wave B');const r=a.calculate(base,wa),med=medical(base.gross,wb.medical),don=donation(r.income,wb.donation);const active=wb.medical.people.some(v=>v.paid||v.glasses||v.postpartum)||Object.values(don.eligible).some(v=>v>0);if(!active)return r;const hasA=r.status==='PRIVATE_ITEMIZED_PATH_ONLY';const path=hasA?r.itemized:r.special, ar=hasA?r.waveA:{insurance:{normal:0,disabled:0,amount:0},rent:0,marriage:0,birth:0,housingSaving:0,education:{rows:[],eligible:0,amount:0}};const ag=hasA?r.aggregate:a.aggregate(r.card.amount,0);let remain=path.tax;const credits={earned:path.earned,marriage:ar.marriage,child:r.child,birth:ar.birth,insurance:ar.insurance.amount,medical:med.amount,education:ar.education.amount,political:don.political,hometown:don.hometown,rent:ar.rent,specialDonation:don.special,generalDonation:don.general,pension:r.pension};const rows=w.creditOrder.map(key=>{const nominal=credits[key],applied=Math.min(remain,nominal);remain-=applied;return {key,nominal,applied,unused:nominal-applied}});return {status:'PRIVATE_ITEMIZED_PATH_ONLY',gross:r.gross,earnedDeduction:r.earnedDeduction,income:r.income,personal:r.personal,card:r.card,child:r.child,pension:r.pension,waveA:ar,waveB:{medical:med,donation:don},aggregate:ag,itemized:{base:path.base,tax:path.tax,earned:path.earned,standard:0,allocation:{remaining:remain,rows},national:remain},standard:null,best:null,netN:null,netL:null,net:null,hold:['N1','M1','M2','M3','independentWaveA','independentWaveB']};}
+ return Object.freeze({...a,zeroB,medicalGroups,medical,donation,calculate});
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createWaveBEngine};else root.createWaveBEngine=createWaveBEngine;
+})(globalThis);
+</script><script>/* Conditional internal comparison only; no statutory choice or settlement. Existing engine untouched. */
+(function(root){'use strict';
+function reviewPaths(engine,policy,i,wa,wb){
+ const r=engine.calculate(i,wa,wb);const special=r.itemized??r.special;
+ const out={status:'N1_HOLD',specialNational:special.national,standard:null,reason:null,selected:null,net:null};
+ if(i.social!==0){out.reason='SOCIAL_INSURANCE_APPLICATION_UNRESOLVED';return out;}
+ // Only the no-social-insurance scenario is evaluated. Assume that special credits and rent are not claimed.
+ // Keep other deductions (card, housing saving, public pension) and independent credits.
+ const tax=special.tax, earned=engine.legacy.earnedCredit(i.gross,tax);
+ const ar=r.waveA??{marriage:0,birth:0};const d=r.waveB?.donation??{political:0,hometown:0};
+ const credits={earned,marriage:ar.marriage,child:r.child,birth:ar.birth,political:d.political,hometown:d.hometown,standard:policy.standardCredit,pension:r.pension};
+ let remaining=tax;const rows=Object.entries(credits).map(([key,nominal])=>{const applied=Math.min(remaining,nominal);remaining-=applied;return {key,nominal,applied,unused:nominal-applied};});
+ out.standard={status:'CONDITIONAL_NOT_ELIGIBILITY_DECISION',base:special.base,tax,national:remaining,rows};out.reason='NO_SOCIAL_INSURANCE_ZERO_ASSUMPTION_ONLY';return out;
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={reviewPaths};else root.reviewPaths=reviewPaths;
+})(globalThis);
+</script><script>/* PRIVATE_DEV_ONLY. Counterfactual arithmetic, not statutory selection or actual settlement. No IO. */
+(function(root){'use strict';
+const review=typeof module!=='undefined'&&module.exports?require('./path-review.js').reviewPaths:root.reviewPaths;
+function provisionalSettlement(national,policy,paidN,paidL){
+ if(!Number.isSafeInteger(national)||national<0||policy.localRate!==10)throw Error('가정 정산 정책 불일치');
+ for(const v of [paidN,paidL])if(v!==null&&(!Number.isSafeInteger(v)||v<0))throw Error('기납부세액 입력 오류');
+ const local=Math.floor(national*policy.localRate/100),deltaN=paidN===null?null:national-paidN,deltaL=paidL===null?null:local-paidL;
+ return {national,local,paidN,paidL,deltaN,deltaL,deltaTotal:deltaN===null||deltaL===null?null:deltaN+deltaL,nationalSmallPositive:deltaN!==null&&deltaN>0&&deltaN<policy.settlementReview.nationalSmallCollectionBelow};
+}
+function reviewSettlement(engine,policy,i,wa,wb){
+ if(policy.taxYear!==2026||policy.fullPolicyLock!==false||policy.release?.publicAllowed!==false||!['N1','M1','M2','M3'].every(k=>policy.release.gates[k]==='HOLD'))throw Error('비공개 검토 정책 불일치');
+ // Validate original inputs first, even if insurance is excluded from the hypothetical standard route.
+ const original=review(engine,policy,i,wa,wb);
+ const standard= i.social===0 ? original.standard : review(engine,policy,{...i,social:0},wa,wb).standard;
+ const credit=standard.rows.find(r=>r.key==='standard');
+ return {status:'PRIVATE_COUNTERFACTUAL_ONLY',selected:null,net:null,hold:['N1','M1','M2','M3','independentWaveB2','public'],
+  itemized:{socialApplied:i.social,...provisionalSettlement(original.specialNational,policy,i.paidN,i.paidL)},
+  standard:{socialApplied:0,base:standard.base,tax:standard.tax,rows:standard.rows,standardCreditApplied:credit.applied,standardCreditUnused:credit.unused,...provisionalSettlement(standard.national,policy,i.paidN,i.paidL)}};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={reviewSettlement,provisionalSettlement};else root.reviewSettlement=reviewSettlement;
+})(globalThis);
+</script><script>/* Presentation adapter only. No changes to tax policy or engine outputs. */
+(function(root){'use strict';
+const EXCLUDED=['insurance','medical','education','rent','specialDonation','generalDonation'];
+function creditStatus(n,a){return n===0?'해당 없음':a===0?'미사용':a===n?'전액 반영':'일부 반영';}
+function buildResultView(engine,p,i,r,settlement){
+ const path=r.itemized??r.special,standard=settlement.standard;
+ if(!path||settlement.itemized.national!==path.national||settlement.selected!==null||settlement.net!==null)throw Error('결과 표시 계약 불일치');
+ // Legacy path has only earned, child, pension credits; reuse existing allocation function
+ // for presentation, not to change its national tax. All newly added modules are zero.
+ const allocation=path.allocation??engine.allocate(path.tax,{earned:path.earned,child:r.child,pension:r.pension});
+ if(allocation.remaining!==path.national)throw Error('항목별 공제 표시 합계 불일치');
+ const amap=new Map(allocation.rows.map(a=>[a.key,a])),bmap=new Map(standard.rows.map(a=>[a.key,a]));
+ const keys=[...p.waveB.creditOrder,'standard'];
+ const row=(map,k,excluded=false)=>{const a=map.get(k)??{key:k,nominal:0,applied:0,unused:0};if(a.applied+a.unused!==a.nominal||a.applied<0||a.unused<0)throw Error('세액공제 표시 계약 불일치');return {...a,status:excluded?'미신청 가정':creditStatus(a.nominal,a.applied)};};
+ const creditsA=keys.map(k=>row(amap,k));
+ creditsA.find(a=>a.key==='standard').status='미적용 가정';
+ const creditsB=[...standard.rows.map(a=>a.key),...EXCLUDED].map(k=>row(bmap,k,EXCLUDED.includes(k)));
+ for(const [rows,tax,national] of [[creditsA,path.tax,path.national],[creditsB,standard.tax,standard.national]])if(rows.reduce((s,a)=>s+a.applied,0)!==tax-national)throw Error('세액공제 표시 총액 불일치');
+ const house=r.waveA?.housingSaving??0, card=r.card.amount, ag=r.aggregate??{raw:card+house,amount:card+house,excess:0};
+ const combined=ag.excess>0;
+ function income(social,base){
+  const nominalPersonal=i.people*p.basicPerPerson+i.extraPersonal;
+  const item=(key,nominal,applied)=>({key,nominal,applied,unused:applied===null?null:nominal-applied,status:applied===null?'합산 한도 배분 없음':nominal===0?'해당 없음':applied===0?'개별 한도 차감 없음':applied===nominal?'전액 차감(하한 전)':'일부 차감(개별 한도)'});
+  const rows=[item('earnedDeduction',r.earnedDeduction,r.earnedDeduction),item('personal',nominalPersonal,r.personal),item('publicPension',i.publicPension,i.publicPension),item('social',i.social,social),item('card',card,combined?null:card),item('housingSaving',house,combined?null:house)];
+  if(social!==i.social)rows[3].status='미신청 가정';
+  const deductions=r.personal+i.publicPension+social+ag.amount;
+  const beforeFloor=r.income-deductions, floorExcess=Math.max(0,-beforeFloor);
+  if(Math.max(0,beforeFloor)!==base)throw Error('소득공제 표시 합계 불일치');
+  return {rows,aggregate:{...ag},income:r.income,deductions,beforeFloor,floorExcess,base};
+ }
+ const incomeA=income(i.social,path.base),incomeB=income(0,standard.base);
+ const excluded=creditsA.filter(a=>EXCLUDED.includes(a.key));
+ return {a:{income:incomeA,credits:creditsA,tax:path.tax},b:{income:incomeB,credits:creditsB,tax:standard.tax},excluded:{social:i.social,credits:excluded,nominal:excluded.reduce((s,x)=>s+x.nominal,0),appliedA:excluded.reduce((s,x)=>s+x.applied,0)},legacyAttribution:!path.allocation};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={buildResultView,creditStatus};else root.buildResultView=buildResultView;
+})(globalThis);
+</script><script>'use strict';
+const $=id=>document.getElementById(id),p=JSON.parse($('policy').textContent),e=createWaveBEngine(p),won=n=>n.toLocaleString('ko-KR')+'원';
+// Release scope is separate from frozen internal arithmetic policy. Candidate cannot authorize deployment.
+const releaseContract=JSON.parse($('releaseContract').textContent);
+const candidateMode=releaseContract.stage==='CANDIDATE_ONLY'&&releaseContract.deploymentAuthorized===false&&releaseContract.gates.deployment==='HOLD'&&releaseContract.approvalRecord===null;
+const approvedMode=releaseContract.stage==='APPROVED_PUBLIC'&&releaseContract.deploymentAuthorized===true&&releaseContract.gates.deployment==='USER_APPROVED'&&releaseContract.gates.M2==='LIMITED_SCOPE_REVIEWED'&&typeof releaseContract.approvalRecord?.userApprovalRef==='string'&&releaseContract.approvalRecord.userApprovalRef.trim().length>0&&typeof releaseContract.approvalRecord?.reviewRef==='string'&&releaseContract.approvalRecord.reviewRef.trim().length>0&&/^[0-9a-f]{64}$/.test(releaseContract.approvalRecord?.candidateSha256??'');
+if(releaseContract.id!=='PILOT003_RESTRICTED_2026_RC2'||!(candidateMode||approvedMode)||releaseContract.taxYear!==p.taxYear||JSON.stringify(releaseContract.restrictions)!==JSON.stringify(['NO_CULTURE_OR_TRANSIT_ELIGIBLE_SPEND_INCLUDING_ORDINARY_CARD','NO_HOMETOWN_DONATION']))throw Error('공개 범위 설정 불일치');
+let unit=1, serial=0;const make=(tag,txt)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;return el;};
+function field(parent,id,label,kind='money',val='0',hint='') {const box=make('div');box.className='field';const l=make('label',label);l.htmlFor=id;const x=make('input');x.id=id;x.type='text';x.inputMode=kind==='text'?'text':kind==='money'?'decimal':'numeric';x.autocomplete='off';x.spellcheck=false;x.dataset.kind=kind;x.value=val;box.append(l,x);if(hint){const h=make('small',hint);h.id=id+'_hint';x.setAttribute('aria-describedby',h.id);box.append(h);}parent.append(box);return x;}
+function select(parent,id,label,opts){const l=make('label',label);l.htmlFor=id;const s=make('select');s.id=id;for(const [v,t] of opts){const o=make('option',t);o.value=v;s.append(o);}parent.append(l,s);return s;}
+function check(parent,id,label){const l=make('label');l.className='check';const x=make('input');x.type='checkbox';x.id=id;l.append(x,make('span',label));parent.append(l);return x;}
+function fields(id,list){for(const a of list)field($(id),...a);}
+fields('basicFields',[['gross','2026년 총급여 (비과세 제외)','money',''],['people','기본공제 인원 (본인 포함)','count','1'],['paidN','기납부 소득세 (모르면 공란)','money',''],['paidL','기납부 지방소득세 (모르면 공란)','money','']]);
+fields('familyFields',[['extraPersonal','적격 추가 인적공제액'],['publicPension','국민연금 등 공적연금 본인 부담액'],['social','건강·장기요양·고용보험료 본인 부담액'],['childYears','기본공제 대상 자녀·손자녀 출생연도','text','','쉼표로 구분. 21세 이상 예외 미지원. 2017년생은 일반 자녀세액공제 제외.'],['cardChildren','카드 한도용 적격 자녀등 수','count','0']]);
+fields('cardFields',[['credit','일반 신용카드'],['debit','직불·체크카드·현금영수증'],['culture','문화체육 사용액','money','0','이번 제한형 미지원: 적격 사용분이 실제 없을 때만 0원 입력'],['market','전통시장'],['transit','대중교통 (이번 제한형 미지원)']]);fields('pensionFields',[['saving','연금저축'],['irp','퇴직연금계좌 (IRP 등) 본인 추가납입']]);
+const mods={};function moduleBox(key,label){const box=make('div');box.className='module';const s=select(box,'toggle_'+key,label,[['','선택하세요'],['no','없음'],['yes','있음']]);const c=make('div');c.hidden=true;box.append(c);$('modules').append(box);mods[key]=c;s.addEventListener('change',()=>{c.hidden=s.value!=='yes';for(const el of c.querySelectorAll('input,select,button'))el.disabled=c.hidden;});return c;}
+const ins=moduleBox('insurance','보장성보험료');field(ins,'normal','일반 보장성보험료');field(ins,'disabled','장애인 전용 보장성보험료');check(ins,'normalEligible','기본공제 대상 피보험자 및 본인 납입 적격 확인');check(ins,'disabledEligible','기본공제 대상 장애인 피보험자·수익자 및 전용보험 적격 확인');check(ins,'noOverlap','두 보험료 중복 없음');
+const rent=moduleBox('rent','월세액 세액공제');field(rent,'rentAmount','연간 적격 월세액','money','0','2026년 지급분 공제대상 지출 한도 1,000만원(세액공제액 자체 한도 아님). 1,400만원 개정안 미반영.');for(const [k,t] of [['noHome','무주택 세대'],['householdHead','본인 세대주 (세대원·주말부부 미지원)'],['homeEligible','국민주택규모 또는 기준시가 4억원 이하 등 주택 요건 확인'],['addressMatch','계약서·주민등록 주소 일치'],['paidBySelf','본인 지급분 및 계약 요건 확인'],['noSpouseClaim','배우자 별도 월세 공제 없음'],['incomeEligible','종합소득금액 등 요건 확인']])check(rent,k,t);
+const marriage=moduleBox('marriage','혼인세액공제');field(marriage,'marriageYear','혼인신고 연도','count','2026');check(marriage,'firstClaim','생애 최초 공제');check(marriage,'marriageEligible','거주자 등 혼인공제 요건 확인');
+const birth=moduleBox('birth','출산·입양 세액공제'),birthRows=make('div');birth.append(birthRows);const addBirth=make('button','출산·입양 대상 추가');addBirth.type='button';birth.append(addBirth);
+const house=moduleBox('housingSaving','주택청약종합저축');field(house,'housingAmount','연간 납입액');check(house,'housingNoHome','무주택 세대');select(house,'housingRole','세대 내 역할',[['','선택'],['head','세대주'],['spouse','세대주 배우자'],['other','기타']]);check(house,'housingEligible','본인 명의 적격 청약저축 및 증빙 확인');check(house,'noHousingLoan','주택자금 공제 없음');
+const edu=moduleBox('education','교육비 세액공제 (기본형)'),eduRows=make('div');edu.append(make('small','대상별 적격 금액만 입력. 교복·체험학습 등 세부 한도는 사전 반영. 이름 대신 번호 사용. 최대 50명, 동일인 중복 금지.'));edu.append(eduRows);const addEdu=make('button','교육비 대상 추가');addEdu.type='button';edu.append(addEdu);
+function addRow(container,isEdu){if(container.children.length>=50){$('error').textContent='최대 50명';return;}let id=(isEdu?'e':'b')+(++serial),row=make('div');row.className='row';row.dataset.id=id;row.append(make('strong','대상 '+(container.children.length+1)));if(isEdu){select(row,id+'_type','교육비 유형',[['','선택'],['preschool','취학 전'],['school','초·중·고'],['college','대학생'],['self','근로자 본인'],['special','장애인 특수교육']]);select(row,id+'_rel','관계',[['','선택'],['self','본인'],['descendant','직계비속'],['spouse','배우자'],['sibling','형제자매'],['ascendant','직계존속'],['other','기타 (미지원)']]);field(row,id+'_amt','적격 교육비');check(row,id+'_eligible','적격 교육비·대상·중복공제 제외 확인 (동일인은 한 행)');check(row,id+'_income','배우자·형제자매 소득요건 확인 (직계비속·특수교육 제외)');check(row,id+'_special','장애인 특수교육 적격 확인');}else{select(row,id+'_type','구분',[['birth','출산'],['adoption','입양']]);field(row,id+'_year','해당 연도','count','2026');field(row,id+'_order','자녀 순서 (1~50)','count','1');check(row,id+'_eligible','공제 대상 자녀 및 중복 신청 제외 확인');}const del=make('button','이 대상 삭제');del.type='button';del.className='secondary';del.addEventListener('click',()=>{row.remove();invalidate();});row.append(del);container.append(row);invalidate();}
+addBirth.addEventListener('click',()=>addRow(birthRows,false));addEdu.addEventListener('click',()=>addRow(eduRows,true));
+const med=moduleBox('medical','의료비 세액공제 (제한형)'),medRows=make('div');med.append(make('small','동일인에게 동일 ID를 사용하고 유형별 1행만 입력. 시력교정 안경·산후조리원은 c/d 행에만 순적격액을 별도 입력. 환급·실손보험금·지원금 제외, 동일 비용 중복 금지. 실제 법적 자격은 별도 확인. 최대 50행.'));med.append(medRows);const addMed=make('button','의료비 대상/유형 추가');addMed.type='button';med.append(addMed);
+function medRow(){if(medRows.children.length>=50){$('error').textContent='최대 50행';return;}const row=make('div'),id='m'+(++serial);row.className='row';row.dataset.id=id;row.append(make('strong','의료비 '+(medRows.children.length+1)));field(row,id+'_person','익명 대상 번호 (같은 사람은 같은 번호)','text','');select(row,id+'_group','의료비 유형',[['','선택'],['a','난임시술비 30%'],['b','미숙아·선천성이상아 20%'],['c','본인·65세 이상·6세 이하·장애인·산정특례 15%'],['d','그 외 적격 부양가족 15%']]);field(row,id+'_paid','적격 의료비 지출액 (안경·조리원 별도)');field(row,id+'_refund','위 지출 관련 실손·지원·사후환급 등 보전액');field(row,id+'_glasses','시력교정 안경 순적격액 (보전 제외)');field(row,id+'_postpartum','산후조리원 순적격액 (보전 제외)');check(row,id+'_eligible','본인 지급·근로기간·대상·적격 비용 확인');check(row,id+'_noOverlap','실손·지원·중복 차감, 비용 분류 확인');check(row,id+'_groupEligible','난임·미숙아·한도 없는 대상 유형 자격 확인 (a/b/c)');check(row,id+'_oneBirth','산후조리원은 해당 출산 1회만 입력 (중복 없음)');const del=make('button','이 행 삭제');del.type='button';del.className='secondary';del.addEventListener('click',()=>{row.remove();invalidate()});row.append(del);medRows.append(row);invalidate();}
+addMed.addEventListener('click',medRow);
+const don=moduleBox('donation','기부금 세액공제 (당기 제한형)');for(const [id,t] of [['political','정치자금기부금'],['hometown','고향사랑기부금 (이번 제한형 미지원)'],['special','특례기부금'],['general','일반기부금 (종교단체 외)']])field(don,'don_'+id,t);check(don,'don_eligible','2026년 본인 지급 적격 기부금·증빙 확인');check(don,'don_noCarryover','이월 기부금·한도 초과·다른 유형 없음');check(don,'don_ordinaryOnly','특별재난지역·종교단체·우리사주 제외 확인');
+
+const checks={rcCard:'대중교통·문화체육 관련 적격 카드 사용분 없음(총급여 7천만원 초과 등으로 일반 결제수단에 포함된 경우도 포함)',rcHometown:'2026년 고향사랑기부금 없음(미입력·0원 처리로 회피하지 않음)',medical:'미지원 의료비(복수 출산·복잡한 보전액 배분 등) 없음, 순적격액 확인',donation:'이월·종교·우리사주·특별재난지역 등 미지원 기부금 없음',housingLoan:'주택임차차입금·장기주택저당 등 주택자금 공제 해당 없음',isa:'ISA 전환 특례 해당 없음',other:'기타 소득·미합산 근로·일용근로·비거주자·외국인 특례·기타 소득공제·감면 등 미지원 상황 없음',family:'인적공제·자녀 소득·연령·중복공제 자격 확인',card:'카드 적격 사용액·자녀 자격·중복분류 확인',eligible:'일반 거주 근로자, 근로소득만, 위 입력 범위 및 미지원 항목 없음 확인'};for(const [k,t] of Object.entries(checks))check($('checks'),'c_'+k,t);
+const checked=id=>$(id).checked, yes=k=>$('toggle_'+k).value==='yes';
+function fail(el,msg){el.setAttribute('aria-invalid','true');const det=el.closest('details');if(det)det.open=true;el.scrollIntoView({block:'center'});el.focus();throw Error(msg);}
+function parse(el,u=unit,optional=false){const s=el.value.trim();if(optional&&s==='')return null;const kind=el.dataset.kind;let v;if(kind==='count'){if(!/^(0|[1-9]\d*)$/.test(s))fail(el,'정수 입력 확인');v=Number(s);}else{const re=u===1?/^(0|[1-9]\d*|[1-9]\d{0,2}(,\d{3})+)$/:/^(0|[1-9]\d*|[1-9]\d{0,2}(,\d{3})+)(\.\d{1,4})?$/;if(!re.test(s))fail(el,'금액 및 입력 단위 확인');const [a,b='']=s.replaceAll(',','').split('.');v=Number(a)*u+(u===10000?Number(b.padEnd(4,'0')):0);}if(!Number.isSafeInteger(v)||v<0||v>10000000000)fail(el,'금액 범위 0~100억 원');return v;}
+const read=(id,optional=false)=>parse($(id),unit,optional);
+function fmtInput(n,u){if(n===null)return '';return (n/u).toLocaleString('en-US',{maximumFractionDigits:u===1?0:4,useGrouping:true});}
+$('unit').addEventListener('change',()=>{const next=Number($('unit').value);try{const all=[...document.querySelectorAll('input[data-kind=money]')].map(el=>[el,parse(el,unit,true)]);unit=next;for(const [el,v] of all)el.value=fmtInput(v,unit);}catch(err){$('unit').value=String(unit);$('error').textContent=err.message;}});
+function invalidate(){$('result').hidden=true;$('scenarioComparison').replaceChildren();$('tiles').replaceChildren();$('breakdown').replaceChildren();$('error').textContent='';$('previewResult').textContent='';}
+document.addEventListener('input',ev=>{if(ev.target instanceof HTMLInputElement){ev.target.removeAttribute('aria-invalid');if(ev.target.dataset.kind==='money'){const s=ev.target.value;const raw=s.replaceAll(',','');const invalidPaste=ev.inputType==='insertFromPaste'&&s.includes(',')&&!/^[1-9]\d{0,2}(,\d{3})+(\.\d{1,4})?$/.test(s);if(!invalidPaste&&/^(0|[1-9]\d*)(\.\d{0,4})?$/.test(raw)){const [a,b]=raw.split('.');ev.target.value=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b===undefined?'':'.'+b);}}}invalidate();});
+document.addEventListener('change',ev=>{if(ev.target.id!=='unit')invalidate();});
+function input(){for(const k of Object.keys(mods))if(!$('toggle_'+k).value)fail($('toggle_'+k),'신규 공제 항목 있음/없음 선택 필요');for(const k of Object.keys(checks))if(!checked('c_'+k))fail($('c_'+k),k==='rcCard'||k==='rcHometown'?'제한형 지원 범위 확인 필요: '+checks[k]:'필수 지원 범위 확인 필요');let i={eligible:true,confirmations:Object.fromEntries(p.validation.requiredConfirmations.map(k=>[k,true]))};for(const k of ['gross','people','extraPersonal','publicPension','social','cardChildren','saving','irp','paidN','paidL'])i[k]=read(k,['paidN','paidL'].includes(k));i.card=['credit','debit','culture','market','transit'].map(k=>read(k));const yrs=$('childYears').value.trim();i.childYears=yrs?yrs.split(',').map(s=>{if(!/^\d{4}$/.test(s.trim()))fail($('childYears'),'출생연도 4자리 확인');return Number(s.trim());}):[];
+const x=e.zero();if(yes('insurance'))x.insurance={normal:read('normal'),disabled:read('disabled'),normalEligible:checked('normalEligible'),disabledEligible:checked('disabledEligible'),noOverlap:checked('noOverlap')};if(yes('rent')){x.rent={amount:read('rentAmount')};for(const k of ['noHome','householdHead','homeEligible','addressMatch','paidBySelf','noSpouseClaim','incomeEligible'])x.rent[k]=checked(k);}if(yes('marriage'))x.marriage={claim:true,year:read('marriageYear'),firstClaim:checked('firstClaim'),eligible:checked('marriageEligible')};if(yes('birth')){if(!birthRows.children.length)fail(addBirth,'출산·입양 대상 추가 필요');x.birth.events=[...birthRows.children].map(row=>{const id=row.dataset.id;return {type:$(id+'_type').value,year:read(id+'_year'),order:read(id+'_order'),eligible:checked(id+'_eligible')};});}if(yes('housingSaving'))x.housingSaving={amount:read('housingAmount'),role:$('housingRole').value,noHome:checked('housingNoHome'),eligible:checked('housingEligible'),noHousingLoan:checked('noHousingLoan')};if(yes('education')){if(!eduRows.children.length)fail(addEdu,'교육비 대상 추가 필요');x.education.people=[...eduRows.children].map(row=>{const id=row.dataset.id;return {id,type:$(id+'_type').value,relation:$(id+'_rel').value,amount:read(id+'_amt'),eligible:checked(id+'_eligible'),incomeEligible:checked(id+'_income'),disabledSpecial:checked(id+'_special')};});}const y=e.zeroB();if(yes('medical')){if(!medRows.children.length)fail(addMed,'의료비 대상 추가 필요');y.medical.people=[...medRows.children].map(row=>{const id=row.dataset.id;return {id:$(id+'_person').value.trim(),group:$(id+'_group').value,paid:read(id+'_paid'),refund:read(id+'_refund'),glasses:read(id+'_glasses'),postpartum:read(id+'_postpartum'),eligible:checked(id+'_eligible'),noOverlap:checked(id+'_noOverlap'),groupEligible:checked(id+'_groupEligible'),oneBirth:checked(id+'_oneBirth')};});}if(yes('donation')){for(const k of ['political','hometown','special','general'])y.donation[k]=read('don_'+k);for(const k of ['eligible','noCarryover','ordinaryOnly'])y.donation[k]=checked('don_'+k);}// Target offending medical field rather than the first field in the module.
+if(yes('medical')){const seen=new Set(),ordinary=new Set();for(const row of medRows.children){const id=row.dataset.id,v=y.medical.people[[...medRows.children].indexOf(row)];if(!/^[A-Za-z0-9_-]{1,20}$/.test(v.id))fail($(id+'_person'),'의료비 익명 대상 번호 확인');if(!['a','b','c','d'].includes(v.group))fail($(id+'_group'),'의료비 유형 선택');if(seen.has(v.id+':'+v.group))fail($(id+'_group'),'의료비 동일인 동일 유형 한 행');seen.add(v.id+':'+v.group);if(v.refund>v.paid)fail($(id+'_refund'),'의료비 보전액이 지출보다 큼');if(['a','b'].includes(v.group)){if(v.glasses)fail($(id+'_glasses'),'의료비 안경은 c/d 그룹만');if(v.postpartum)fail($(id+'_postpartum'),'의료비 조리원은 c/d 그룹만');}else{if(ordinary.has(v.id))fail($(id+'_group'),'의료비 동일인 c/d 중복');ordinary.add(v.id);}if(v.paid||v.glasses||v.postpartum){if(!v.eligible)fail($(id+'_eligible'),'의료비 적격 확인 필요');if(!v.noOverlap)fail($(id+'_noOverlap'),'의료비 중복 차감 확인 필요');if(v.group!=='d'&&!v.groupEligible)fail($(id+'_groupEligible'),'의료비 그룹 자격 확인 필요');if(v.postpartum&&!v.oneBirth)fail($(id+'_oneBirth'),'의료비 산후조리원 출산 1회 확인 필요');}}}return {i,x,y};}
+function tile(k,v){const b=make('div');b.className='tile';b.append(make('small',k),make('strong',v));$('tiles').append(b);}
+const creditLabels={earned:'근로소득세액공제',marriage:'혼인',child:'일반 자녀',birth:'출산·입양',insurance:'보장성보험료',medical:'의료비',education:'교육비',political:'정치자금',hometown:'고향사랑(이번 제한형 미지원)',rent:'월세',specialDonation:'특례기부금',generalDonation:'일반기부금',pension:'연금계좌',standard:'표준세액공제'};
+function line(k,v){$('breakdown').append(make('dt',k),make('dd',typeof v==='number'?won(v):v));}
+// Symmetric signed presentation, including a nonzero sub-thousand difference.
+function approx(n){return n===0?'0원':n<1000?'1천원 미만':'약 '+Math.round(n/1000).toLocaleString('ko-KR')+'천원';}
+function deltaText(n){return n===null?'미입력 · 차액 미산출':n===0?'차액 없음':(n<0?'환급 방향 ':'추가 납부 방향 ')+approx(Math.abs(n));}
+function pairList(items){const dl=make('dl');for(const [k,v] of items)dl.append(make('dt',k),make('dd',v));return dl;}
+const incomeLabels={earnedDeduction:'근로소득공제',personal:'인적공제',publicPension:'공적연금 보험료',social:'건강·장기요양·고용보험료',card:'신용카드 등',housingSaving:'주택청약'};
+function renderComparison(r,view){
+ const host=$('scenarioComparison');host.replaceChildren();host.append(make('h3','두 가지 가정으로 비교한 예상 정산'),make('p','입력한 공제 항목을 적용하는 A와 일부 특별공제를 신청하지 않는 B의 비교입니다. 실제로 두 방식을 선택할 수 있는지는 확인 중이며 어느 쪽도 추천하지 않습니다. 실제 공제 가능 여부는 홈택스 또는 회사에 확인해 주세요.'));
+ const grid=make('div');grid.className='scenario-grid';
+ for(const [key,label,v] of [['a','A. 항목별 공제 가정',r.itemized],['b','B. 표준세액공제 가정',r.standard]]){
+  const card=make('article');card.className='scenario';card.id='scenario_'+key;card.append(make('h4',label));
+  const summary=make('div');summary.className='settlement-hero';summary.append(make('small','예상 정산 차액 · 국세+지방세'),make('strong',deltaText(v.deltaTotal)));if(v.deltaTotal===null)summary.append(make('small','두 기납부세액을 모두 입력하면 표시됩니다.'));card.append(summary);
+  card.append(pairList([['예상 결정세액 합계',approx(v.national+v.local)],['기납부세액 합계',v.paidN===null||v.paidL===null?'미입력':won(v.paidN+v.paidL)],['국세 결정세액 가정',approx(v.national)],['지방소득세 가정',approx(v.local)],['국세 정산 차액',deltaText(v.deltaN)],['지방세 정산 차액',deltaText(v.deltaL)],['사회보험료 소득공제',won(v.socialApplied)]]));
+  if(v.nationalSmallPositive)card.append(make('small','국세 양수 차액 1~999원은 소액부징수 검토 구간입니다. 실제 징수·기재 및 지방세 처리는 확인 중입니다. 조정 전 차액만 표시합니다.'));
+  if(key==='b'){
+   const std=make('p',v.standardCreditApplied===0?'표준세액공제 13만원: 산출세액 소진으로 미사용.':v.standardCreditUnused>0?'표준세액공제 일부 반영: '+won(v.standardCreditApplied)+' / 미사용 '+won(v.standardCreditUnused):'표준세액공제 13만원 전액 반영(가정).');std.id='standardStatus';card.append(std);
+   const det=make('details');det.id='excludedDetails';det.open=!matchMedia('(max-width: 620px)').matches;det.append(make('summary','B에서 제외한 공제 금액'),make('small','A의 공제 금액 기준. 소득공제와 세액공제는 합산하지 않습니다.'));
+   const ex=view.excluded;det.append(pairList([['사회보험료 소득공제(차감 전)',won(ex.social)],...ex.credits.map(a=>[(creditLabels[a.key]??a.key)+' 세액공제(명목)',won(a.nominal)]),['제외 명목 세액공제 합계',won(ex.nominal)],['A에서 반영된 해당 세액공제 합계',won(ex.appliedA)]]));
+   det.append(make('small','지원되는 카드·청약·공적연금·혼인·자녀·출산·정치자금·연금계좌는 유지합니다. 고향사랑기부금은 이번 제한형 미지원입니다. 차이는 보험료만의 효과가 아닙니다. 제외 금액은 환급액 차이가 아닙니다.'));card.append(det);
+  }
+  grid.append(card);
+ }
+ host.append(grid,make('small','각 차액 = 가정 결정세액 − 해당 기납부세액. 음수는 환급 방향, 양수는 추가 납부 방향. 합계는 원 단위로 더한 뒤 약 천원 단위로 표시합니다. 실제 끝수·소액 정산 및 최신 법령 적용 시기는 확인 중입니다. 공식 완결 사례 대신 독립 계산과 가상 사례로 검증한 참고값이며 확정 환급액 또는 추천이 아닙니다.'));
+ const faq=make('details');faq.append(make('summary','금액이 천원 단위로 다른 이유'),make('p','예: 1,400원과 1,400원은 각각 약 1천원이지만 합계 2,800원은 약 3천원입니다. 1천원 미만의 0이 아닌 차액은 방향을 유지해 표시합니다.'));host.append(faq);
+}
+function resultTable(title,rows,labels,sub,groupId){const section=make('section');section.className='result-table';section.id=groupId;section.append(make('h4',title));const header=make('div');header.className='amount-head';for(const t of ['항목','공제 가능액(명목)',sub,'미사용/제외'])header.append(make('span',t));section.append(header);for(const a of rows){const row=make('div');row.className='amount-row';row.dataset.key=a.key;const name=make('div');name.className='amount-name';name.append(make('strong',labels[a.key]??a.key),make('small',a.key==='personal'&&a.applied!==null&&a.applied<a.nominal?(a.applied===0?'소득금액 한도로 차감 없음':'일부 차감(소득금액 한도)'):a.status));row.append(name);for(const [label,v] of [['공제 가능액(명목)',a.nominal],[sub,a.applied],['미사용/제외',a.unused]]){const cell=make('div');cell.className='amount-cell';cell.append(make('small',label),make('strong',v===null?'미배분':won(v)));row.append(cell);}section.append(row);}return section;}
+function renderDeductions(view){const host=$('tiles');host.replaceChildren();host.append(make('h3','공제 항목별 반영 내역'),make('p','공제 가능액은 모델의 개별 한도 등을 적용한 명목액입니다. 세액공제의 반영액과 미사용액은 각 가정에서 산출세액을 순서대로 차감한 결과이며, 실제 환급액이 아닙니다.'));
+ for(const [key,label,v] of [['a','A. 항목별 공제 가정',view.a],['b','B. 표준세액공제 가정',view.b]]){
+  const det=make('details');det.id='deductions_'+key;det.open=key==='a'&&!matchMedia('(max-width: 620px)').matches;det.append(make('summary',label+' — 세액공제·소득공제 내역'));
+  const creditSection=resultTable('세액공제',v.credits,creditLabels,'반영액(가정)',key+'_credits');creditSection.append(pairList([['산출세액(가정)',won(v.tax)],['반영 세액공제 합계',won(v.credits.reduce((s,a)=>s+a.applied,0))],['미사용 세액공제 합계',won(v.credits.reduce((s,a)=>s+a.unused,0))]]));det.append(creditSection);
+  const inc=resultTable('소득공제 및 근로소득공제',v.income.rows,incomeLabels,'차감액(하한 전)',key+'_income');inc.append(make('small','소득공제는 세금 자체가 아니라 과세표준을 줄입니다. 표의 차감액은 과세표준 0원 하한 적용 전입니다. 인적공제 가능액은 근로소득금액 상한 적용 전 금액이고, 차감액은 그 상한을 적용한 금액입니다. 카드·청약은 개별 한도 후 금액입니다.'));if(v.income.aggregate.excess>0)inc.append(make('small','카드·청약 합산 한도 적용 시 개별 배분을 정하지 않습니다.'));inc.append(pairList([['근로소득금액',won(v.income.income)],['카드·청약 합산 차감액',won(v.income.aggregate.amount)],['합산 한도 초과',won(v.income.aggregate.excess)],['과세표준 0원 하한 전 소득공제 합계',won(v.income.deductions)],['하한으로 추가 차감되지 않는 총액(개별 배분 없음)',won(v.income.floorExcess)],['과세표준(가정)',won(v.income.base)]]));det.append(inc);if(key==='a'&&view.legacyAttribution)det.append(make('small','항목별 금액은 계산에 사용한 순서에 따라 표시한 참고 내역이며 예상 결정세액과 합계가 일치합니다.'));host.append(det);
+ }
+}
+function checkReleaseScope(i,y){if(!yes('donation')){const hiddenHome=$('don_hometown');const zero=unit===1?/^0$/:/^0(?:\.0{1,4})?$/;if(!zero.test(hiddenHome.value.trim())){fail($('toggle_donation'),'기부금 없음 선택과 기존 고향사랑기부금 입력값이 일치하지 않습니다. 기부금 있음을 선택해 입력값을 확인해 주세요. 실제 기부금이 있으면 전체 정산을 제공하지 않습니다.');}}if(i.card[2]!==0)fail($('culture'),'문화체육 관련 적격 사용분이 있어 전체 정산을 제공하지 않습니다.');if(i.card[4]!==0)fail($('transit'),'대중교통 관련 적격 사용분이 있어 전체 정산을 제공하지 않습니다.');if(y.donation.hometown!==0)fail($('don_hometown'),'고향사랑기부금이 있어 전체 정산을 제공하지 않습니다.');}
+function show(){invalidate();document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));try{const {i,x,y}=input();checkReleaseScope(i,y);const r=e.calculate(i,x,y),settlement=reviewSettlement(e,p,i,x,y),view=buildResultView(e,p,i,r,settlement);$('tiles').replaceChildren();$('breakdown').replaceChildren();$('settlementNotice').textContent='참고용 예상 정산: 두 가정의 계산값입니다. 실제 공제 선택 가능 여부와 최종 환급액은 확인 중이며 자동 선택하지 않습니다.';const missing=[i.paidN===null?'소득세':null,i.paidL===null?'지방소득세':null].filter(Boolean);$('localNotice').replaceChildren(make('span',missing.length?missing.join('·')+' 기납부액 미입력 — 해당 차액 및 합계 미제공.':'지방소득세는 국세의 10%를 원 미만 버림한 가정입니다. 실제 정산과 다를 수 있습니다.'));if(missing.length){const btn=make('button','기납부세액 입력하기');btn.type='button';btn.className='secondary';btn.addEventListener('click',()=>{const el=$(i.paidN===null?'paidN':'paidL');el.focus();el.scrollIntoView({block:'center'});});$('localNotice').append(btn);}
+ renderComparison(settlement,view);renderDeductions(view);if(r.waveB){line('의료비 분기',r.waveB.medical.branch);line('의료비 3% 문턱',String(r.waveB.medical.thresholdHundredths/100)+'원');line('의료비 합산 후 버림 가정 / 항목별 버림 비교',won(r.waveB.medical.amount)+' / '+won(r.waveB.medical.componentFloor));line('일반 비종교 기부금 한도',won(r.waveB.donation.generalCap));}line('총급여',r.gross);line('근로소득공제',r.earnedDeduction);line('근로소득금액',r.income);line('항목별 경로 과세표준',view.a.income.base);line('표준 경로 과세표준',view.b.income.base);line('원 미만 처리','의료비 합산 버림 및 기부금 구간 버림은 가정(공식 끝수 미확정). 천원 단위도 경계에서 달라질 수 있음.');$('result').hidden=false;$('headline').focus();$('headline').scrollIntoView({block:'start'});}catch(err){$('error').textContent=err.message;const pairs=[['월세','rent'],['주택청약','housingSaving'],['청약','housingSaving'],['혼인','marriage'],['출산','birth'],['교육비','education'],['보험료','insurance'],['의료비','medical'],['기부금','donation']];const found=pairs.find(([label,k])=>err.message.includes(label)&&yes(k));const donationField=found?.[1]==='donation'?([['정치자금 한도','don_political'],['고향사랑 한도','don_hometown'],['특례 한도','don_special'],['일반 한도','don_general'],['당기 적격','don_eligible'],['이월·미지원','don_noCarryover'],['특별재난·종교','don_ordinaryOnly']].find(([label])=>err.message.includes(label))?.[1]):null;if(found&&!document.querySelector('[aria-invalid=true]')){const el=donationField?$(donationField):mods[found[1]].querySelector('input:not([type=checkbox]),select,button');if(el){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'center'});}}}}
+$('preview').addEventListener('click',()=>{try{const g=read('gross'),n=read('people');if(n<1||n>50)fail($('people'),'기본공제 인원 1~50');$('previewResult').textContent='가정: 근로소득공제 '+won(e.legacy.earnedDeduction(g))+' · 기본공제 최대 '+won(Math.min(g-e.legacy.earnedDeduction(g),n*p.basicPerPerson))+' (자격은 확인 필요)';}catch(err){$('previewResult').textContent=err.message;}});$('next').addEventListener('click',()=>$('deductions').scrollIntoView({block:'start'}));$('calculate').addEventListener('click',show);
+function setToggle(k,v){const el=$('toggle_'+k);el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));}
+function reset(){unit=1;$('unit').value='1';birthRows.replaceChildren();eduRows.replaceChildren();medRows.replaceChildren();for(const el of document.querySelectorAll('input')){el.removeAttribute('aria-invalid');if(el.type==='checkbox')el.checked=false;else el.value=el.id==='people'?'1':el.id==='marriageYear'?'2026':['gross','paidN','paidL','childYears'].includes(el.id)?'':'0';}for(const k of Object.keys(mods))setToggle(k,'');$('housingRole').value='';$('tiles').replaceChildren();$('breakdown').replaceChildren();invalidate();}
+$('reset').addEventListener('click',reset);$('example').addEventListener('click',()=>{reset();for(const [k,v] of Object.entries({gross:60000000,people:4,publicPension:2700000,social:2400000,cardChildren:2,credit:20000000,debit:6000000,market:1000000,transit:0,saving:3000000,normal:1200000,rentAmount:4800000,housingAmount:0}))$(k).value=$(k).dataset.kind==='money'?fmtInput(v,1):String(v);$('childYears').value='2015,2021';for(const k of Object.keys(checks))$('c_'+k).checked=true;for(const k of Object.keys(mods))setToggle(k,['insurance','rent','education','medical','donation'].includes(k)?'yes':'no');for(const k of ['normalEligible','noHome','householdHead','homeEligible','addressMatch','paidBySelf','noSpouseClaim','incomeEligible'])$(k).checked=true;addRow(eduRows,true);let id=eduRows.firstChild.dataset.id;$(id+'_type').value='preschool';$(id+'_rel').value='descendant';$(id+'_amt').value='2,000,000';$(id+'_eligible').checked=true;addRow(eduRows,true);id=eduRows.lastChild.dataset.id;$(id+'_type').value='school';$(id+'_rel').value='descendant';$(id+'_amt').value='700,000';$(id+'_eligible').checked=true;medRow();const mid=medRows.firstChild.dataset.id;$(mid+'_person').value='p1';$(mid+'_group').value='c';$(mid+'_paid').value='3,000,000';for(const k of ['eligible','noOverlap','groupEligible'])$(mid+'_'+k).checked=true;$('don_hometown').value='0';$('don_general').value='300,000';for(const k of ['eligible','noCarryover','ordinaryOnly'])$('don_'+k).checked=true;show();});reset();
+</script></body></html>
