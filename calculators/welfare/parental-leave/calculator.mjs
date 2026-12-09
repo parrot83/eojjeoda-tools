@@ -1,4 +1,6 @@
+import {bindNumeric, readNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {estimate} from './logic.mjs?v=1.5';
+bindNumericFields();
 const $=id=>document.getElementById('pl-'+id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const node=(t,s='',c='')=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e;};
 const track=n=>window.eojjeodaTrack?.(n,'parental_leave');
@@ -8,7 +10,7 @@ function draw(){
  $('parents').replaceChildren();$('special-box').hidden=count()===1;
  for(let i=0;i<count();i++){const p=state[i],box=node('fieldset','','product-card');box.append(node('legend',count()===1?'신청자':i===0?'부모 A':'부모 B'));
  const grid=node('div','','product-fields');
- for(const [k,label,min,max] of [['wage','월 통상임금 (원)',0,100000000],['months','총 휴직 개월',count()===2?0:1,18]]){const wrap=node('div'),lab=node('label',label),input=node('input');input.id='pl-'+i+'-'+k;lab.htmlFor=input.id;input.type='number';input.inputMode='numeric';input.min=min;input.max=max;input.step=1;input.value=p[k];input.addEventListener('input',()=>{p[k]=input.value;render();});input.addEventListener('change',()=>{if(shareText)track('calculate_result');});wrap.append(lab,input);grid.append(wrap);}
+ for(const [k,label,min,max] of [['wage','월 통상임금 (원)',0,100000000],['months','총 휴직 개월',count()===2?0:1,18]]){const wrap=node('div'),lab=node('label',label),input=node('input');input.id='pl-'+i+'-'+k;lab.htmlFor=input.id;input.type='text';input.inputMode='numeric';input.min=min;input.max=max;input.step=1;input.value=p[k];bindNumeric(input,{grouping:k==='wage'});input.addEventListener('input',()=>{p[k]=readNumeric(input);render();});input.addEventListener('change',()=>{if(shareText)track('calculate_result');});wrap.append(lab,input);grid.append(wrap);}
  const lab=node('label'),check=node('input');check.type='checkbox';check.checked=p.extended;check.addEventListener('change',()=>{p.extended=check.checked;render();if(shareText)track('calculate_result');});lab.append(check,document.createTextNode(' 13~18개월 사용 가능 법정 연장 자격 확인'));box.append(grid,lab);$('parents').append(box);}
 }
 function num(v){if(String(v).trim()==='')throw Error('빈 입력값을 확인하세요.');return Number(v);}

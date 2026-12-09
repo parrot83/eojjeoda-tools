@@ -1,7 +1,9 @@
+import {readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {estimate,map2026} from './logic.mjs?v=1.9';
+bindNumericFields();
 const $=id=>document.getElementById('sc-'+id),won=n=>n.toLocaleString('ko-KR')+'원',delta=n=>(n>0?'+':'')+won(n),node=(t,s='',c='')=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e;},track=n=>window.eojjeodaTrack?.(n,'scholarship');
 let policy,shareText='';
-function number(id,mult=1){const v=$(id).value;if(v.trim()==='')throw Error('빈 입력값을 확인하세요.');const n=Number(v)*mult;if(!Number.isFinite(n)||Math.abs(n-Math.round(n))>0.00001)throw Error('정수 또는 원 단위로 입력하세요.');return Math.round(n);}
+function number(id,mult=1){const v=readNumeric($(id));if(v.trim()==='')throw Error('빈 입력값을 확인하세요.');const n=Number(v)*mult;if(!Number.isFinite(n)||Math.abs(n-Math.round(n))>0.00001)throw Error('정수 또는 원 단위로 입력하세요.');return Math.round(n);}
 function render(){
  shareText='';$('copy').disabled=$('share').disabled=true;$('fallback').hidden=true;$('status').textContent='';$('results').replaceChildren();for(const id of ['category','diff','extra'])$(id).textContent='';
  try{const r=estimate({oldGroup:$('old').value,newGroup:$('new').value,childCount:number('count'),birthOrder:number('order'),multiQualified:$('multi').checked,qualified:$('qualified').checked,semesters:[1,2].map(i=>({tuition:number('tuition'+i,10000),other:number('other'+i,10000)}))},policy);
@@ -16,6 +18,6 @@ async function copy(){if(!shareText)return;try{await navigator.clipboard.writeTe
 try{const res=await fetch('./policy.json?v=1.9');if(!res.ok)throw Error();policy=await res.json();
  for(const id of ['old','new','count','order','multi','qualified','tuition1','tuition2','other1','other2']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{if(shareText)track('calculate_result');});}
  $('map').addEventListener('click',()=>{$('new').value=map2026($('old').value,policy);render();if(shareText)track('preset_change');});
- $('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries({old:'5',new:'na',count:2,order:1,tuition1:350,tuition2:350,other1:0,other2:0}))$(k).value=v;$('multi').checked=false;$('qualified').checked=true;render();});
+ $('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries({old:'5',new:'na',count:2,order:1,tuition1:350,tuition2:350,other1:0,other2:0}))$(k).dataset.numeric?setNumeric($(k),v):$(k).value=v;$('multi').checked=false;$('qualified').checked=true;render();});
  $('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});render();
 }catch(e){$('error').textContent='데이터를 불러오지 못했습니다. 새로고침해 주세요.';}

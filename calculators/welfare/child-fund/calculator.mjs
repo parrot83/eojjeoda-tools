@@ -1,10 +1,12 @@
+import {readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {eligibility,estimate} from './logic.mjs?v=1.10';
+bindNumericFields();
 const $=id=>document.getElementById('cf-'+id),won=v=>Math.round(v).toLocaleString('ko-KR')+'원',node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;},track=n=>window.eojjeodaTrack?.(n,'child_fund');
 let policy,shareText='';
-function n(id){if($(id).value.trim()==='')throw Error('입력값을 확인하세요.');return Number($(id).value);}
+function n(id){if($(id).value.trim()==='')throw Error('입력값을 확인하세요.');return Number(readNumeric($(id)));}
 function inputs(){return {birth:$('birth').value,startYear:n('start'),tier:$('tier').value,parent:n('parent'),children:n('kids'),years:n('years'),rate:n('rate'),timing:$('timing').value};}
 function conditions(){return eligibility($('birth').value,n('start'),$('tier').value,policy);}
-function adjust(){try{const e=conditions();$('years').max=e.years;$('parent').max=e.cap;if(n('years')>e.years)$('years').value=e.years;if(n('parent')>e.cap)$('parent').value=e.cap;}catch{}render();}
+function adjust(){try{const e=conditions();$('years').max=e.years;$('parent').max=e.cap;if(n('years')>e.years)setNumeric($('years'),e.years);if(n('parent')>e.cap)setNumeric($('parent'),e.cap);}catch{}render();}
 function render(){
  shareText='';$('copy').disabled=$('share').disabled=true;$('fallback').hidden=true;$('status').textContent='';$('total').textContent='—';for(const id of ['results','scenarios','chart'])$(id).replaceChildren();$('elig').textContent='';$('cap').textContent='';
  try{const x=inputs(),e=eligibility(x.birth,x.startYear,x.tier,policy);$('elig').textContent=e.kind==='support'?'정부지원 대상 예상 (정부안)':e.kind==='voluntary'?'정부지원 없음 · 임의가입 검토 대상':'가입 연령 경계 또는 초과 · 공식 확인 필요';$('cap').textContent='부모 연 한도 '+won(e.cap)+' · 모델 최대 '+e.years+'년';const r=estimate(x,policy);$('error').textContent='';$('total').textContent=won(r.balance);
@@ -18,6 +20,6 @@ async function copy(){if(!shareText)return;try{await navigator.clipboard.writeTe
 try{const res=await fetch('./policy.json?v=1.10');if(!res.ok)throw Error();policy=await res.json();
  for(const id of ['birth','start','tier'])$(id).addEventListener('change',()=>{adjust();track('preset_change');});
  for(const id of ['kids','parent','years','rate','timing']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{if(shareText)track('calculate_result');});}
- function example(twin){$('birth').value=twin?'2025-08-01':'2027-01-01';$('kids').value=twin?2:1;$('start').value=2027;$('tier').value='mid';$('parent').value=1000000;$('years').value=twin?17:19;$('rate').value=6;$('timing').value='begin';adjust();track('preset_change');}
- $('new').addEventListener('click',()=>example(false));$('twins').addEventListener('click',()=>example(true));$('max').addEventListener('click',()=>{try{$('parent').value=conditions().cap;render();if(shareText)track('calculate_result');}catch{render();}});$('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});adjust();
+ function example(twin){$('birth').value=twin?'2025-08-01':'2027-01-01';setNumeric($('kids'),twin?2:1);setNumeric($('start'),2027);$('tier').value='mid';setNumeric($('parent'),1000000);setNumeric($('years'),twin?17:19);setNumeric($('rate'),6);$('timing').value='begin';adjust();track('preset_change');}
+ $('new').addEventListener('click',()=>example(false));$('twins').addEventListener('click',()=>example(true));$('max').addEventListener('click',()=>{try{setNumeric($('parent'),conditions().cap);render();if(shareText)track('calculate_result');}catch{render();}});$('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});adjust();
 }catch(e){$('error').textContent='정책 데이터를 불러오지 못했습니다. 새로고침해 주세요.';}

@@ -1,4 +1,6 @@
+import {bindNumeric, readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {consumption} from '../../../assets/js/unit-price.mjs?v=1.3';
+bindNumericFields();
 const $=id=>document.getElementById('dry-'+id);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const won=n=>fmt(n)+'원';
@@ -12,10 +14,10 @@ function field(p,key,label,opts={}){
  const wrap=node('div','',opts.wide?'wide':'');
  const id='prod-'+p.id+'-'+key;
  const lab=node('label',label);lab.htmlFor=id;
- const input=node('input');input.id=id;input.type=key==='name'?'text':'number';input.value=p[key];input.autocomplete='off';
+ const input=node('input');input.id=id;input.type='text';input.value=p[key];input.autocomplete='off';
  if(key==='name'){input.maxLength=80;input.placeholder='제품명 입력';}
- else{input.inputMode='numeric';input.min=opts.min??0;input.max=opts.max??100000000;input.step=1;}
- input.addEventListener('input',()=>{p[key]=input.value;render();});
+ else{input.inputMode='numeric';input.min=opts.min??0;input.max=opts.max??100000000;input.step=1;bindNumeric(input,{grouping:['price','shipping'].includes(key)});}
+ input.addEventListener('input',()=>{p[key]=readNumeric(input);render();});
  input.addEventListener('change',()=>{if(shareText)track('calculate_result');});
  wrap.append(lab,input);return wrap;
 }
@@ -34,7 +36,7 @@ function num(v,min,max,label){if(String(v).trim()==='')throw Error(label+'을(�
 function render(){
  shareText='';$('copy').disabled=true;$('share').disabled=true;$('status').textContent='';$('fallback').hidden=true;$('results').replaceChildren();$('saving').textContent='';$('summary').textContent='';
  try{
- const people=num($('kids').value,1,99,'아이 수'),usesPerDay=num($('times').value,0,99,'배변 횟수');
+ const people=num(readNumeric($('kids')),1,99,'아이 수'),usesPerDay=num(readNumeric($('times')),0,99,'배변 횟수');
  const rows=products.map((p,i)=>{
   const name=p.name.trim();if(!name)throw Error('비교 제품 '+(i+1)+'의 이름을 입력하세요.');
   const args={people,usesPerDay,quantity:num(p.quantity,1,10000000,name+' 총수량'),price:num(p.price,0,100000000,name+' 가격'),shipping:num(p.shipping,0,100000000,name+' 배송비'),usage:num(p.usage,1,100000,name+' 1회 사용량'),packSize:String(p.packSize).trim()===''?null:num(p.packSize,1,10000000,name+' 팩 수량')};
@@ -69,7 +71,7 @@ try{
  $('coupon').addEventListener('change',()=>{load();track('preset_change');});
  for(const id of ['kids','times']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{if(shareText)track('calculate_result');});}
  $('add').addEventListener('click',()=>{if(products.length>=10)return;products.push(blank());drawProducts();render();track('product_added');document.getElementById('prod-'+products.at(-1).id+'-name').focus();});
- $('reset').addEventListener('click',()=>{$('kids').value=2;$('times').value=2;$('shop').value='naver';$('coupon').checked=true;load();});
+ $('reset').addEventListener('click',()=>{setNumeric($('kids'),2);setNumeric($('times'),2);$('shop').value='naver';$('coupon').checked=true;load();});
  $('copy').addEventListener('click',copy);
  $('share').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});
  $('reset').disabled=false;load();

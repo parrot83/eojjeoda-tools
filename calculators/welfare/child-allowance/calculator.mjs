@@ -1,8 +1,10 @@
+import {readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {compare} from './logic.mjs?v=1.11';
+bindNumericFields();
 const $=id=>document.getElementById('ca-'+id),won=v=>Math.round(v).toLocaleString('ko-KR')+'원',el=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;return e;},track=n=>window.eojjeodaTrack?.(n,'child_allowance');
 let p,share='';
 const labels=['현행 유지 가정','9월 정부안 (7월생부터)','12월 소위 보도 시나리오 (1월생부터)'];
-function val(id){if($(id).value.trim()==='')throw Error('입력값을 확인하세요.');return Number($(id).value);}
+function val(id){if($(id).value.trim()==='')throw Error('입력값을 확인하세요.');return Number(readNumeric($(id)));}
 function render(){
  share='';$('copy').disabled=$('share').disabled=true;$('results').replaceChildren();$('months').replaceChildren();$('fallback').hidden=true;$('status').textContent='';
  $('voucher').disabled=!$('region').value.startsWith('decline_');if($('voucher').disabled)$('voucher').checked=false;
@@ -17,6 +19,6 @@ function render(){
 async function copy(){if(!share)return;try{await navigator.clipboard.writeText(share);track('copy_result');$('status').textContent='복사했습니다.';}catch{$('fallback').hidden=false;$('fallback').value=share;$('fallback').focus();$('fallback').select();$('status').textContent='직접 복사해 주세요.';}}
 try{const res=await fetch('./policy.json?v=1.11');if(!res.ok)throw Error();p=await res.json();
  for(const id of ['birth','kids','order','region','priority','voucher','care']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{render();if(share)track('calculate_result');});}
- for(const [id,birth] of [['twins','2025-08'],['jan','2027-01'],['jul','2027-07']])$(id).addEventListener('click',()=>{$('birth').value=birth;$('kids').value=2;$('order').value=1;$('region').value='metro';$('voucher').checked=$('priority').checked=false;$('care').value='home';render();track('preset_change');});
+ for(const [id,birth] of [['twins','2025-08'],['jan','2027-01'],['jul','2027-07']])$(id).addEventListener('click',()=>{$('birth').value=birth;setNumeric($('kids'),2);setNumeric($('order'),1);$('region').value='metro';$('voucher').checked=$('priority').checked=false;$('care').value='home';render();track('preset_change');});
  $('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!share)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:share});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});render();
 }catch{$('error').textContent='정책 데이터를 불러오지 못했습니다. 새로고침해 주세요.';}

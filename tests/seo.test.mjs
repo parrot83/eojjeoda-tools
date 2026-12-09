@@ -19,12 +19,26 @@ function checkStandaloneYearEndTax(s,p){
   const scripts=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+createHash('sha256').update(m[1]).digest('base64')+"'");
   assert.equal(scripts.length,7,p);
   assert.equal(csp.split('; ').find(d=>d.startsWith('script-src ')),'script-src '+scripts.join(' '),p);
-  // Pin the reviewed self-contained artifact, including policy, CSP and release contract.
-  // A future content change requires explicit review and an updated digest, not a bypass.
-  assert.equal(createHash('sha256').update(s).digest('hex'),'29fa3b9ac8eb2d8c4c4a9734483de4ea4318ce931383b129b652bdacfec872f5',p+': approved standalone artifact');
+  const frozen = [...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].slice(0,6).map(m=>m[1]);
+  for (const id of ['policy','releaseContract']) {
+    frozen.push(s.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]);
+  }
+  assert.deepEqual(frozen.map(bytes=>createHash('sha256').update(bytes).digest('hex')),[
+    'ea224d8b78e44a8d69309321d5991eeecb13a9dad3f2431e6b76602370fdb422',
+    '52d3c12e37da8e11bfd3edf65648936f8c70af76e6c9d8a3d1431e12e5cc185f',
+    '74f0def1ce84b2a835f68afcdd4cbdf3924c038f5c2162e3a8494940b1a621f4',
+    '592b3d68ae3b60ff81b787f28b30af24b80d9ea28d85d9a7c8653dc8d2a08173',
+    'f7eef6f8262d149994d3433197bc5c76466f248f0f8dc61bbf893ddfa2fb2254',
+    'b31ac7405188116bcf137a3868657c772a9d04523941a2825e67c0c917b4c6ce',
+    'dc474442444ead3789cc4bbcb35fa7b945db508b8e4ba08130f46bc5eecccdbd',
+    'e4868fc75cf805ec287cf60a1b2b252dc3eae555c205bc70567a023993e6803f'
+  ],p+': calculation, result adapter, policy and release contract match the deployed baseline');
+  // Pin the complete standalone build. A matching hash does not grant deployment approval.
+  assert.equal(createHash('sha256').update(s).digest('hex'),'bfa4dc733fda040c4e7823f88a0f94f3f53e4c2c0a1ff8749252fbb7549413ad',p+': pinned standalone build');
 }
-for(const p of ['index.html','privacy/index.html',...walk('calculators')]){const s=readFileSync(p,'utf8');if(p.replaceAll('\\','/')==='calculators/finance/year-end-tax/index.html'){checkStandaloneYearEndTax(s,p);continue;}assert.match(s,/analytics\.mjs\?v=1\.15"/,p);assert.match(s,/common\.css\?v=1\.15"/,p);assert.match(s,/<title>[^<]+<\/title>/,p);assert.match(s,/<meta name="description" content="[^"]+"/,p);assert.match(s,/data-analytics-settings/,p);}
+for(const p of ['index.html','privacy/index.html',...walk('calculators')]){const s=readFileSync(p,'utf8');if(p.replaceAll('\\','/')==='calculators/finance/year-end-tax/index.html'){checkStandaloneYearEndTax(s,p);continue;}assert.match(s,/analytics\.mjs\?v=1\.15"/,p);assert.match(s,/common\.css\?v=1\.15(?:&amp;input=1)?"/,p);assert.match(s,/<title>[^<]+<\/title>/,p);assert.match(s,/<meta name="description" content="[^"]+"/,p);assert.match(s,/data-analytics-settings/,p);}
 assert.equal(readFileSync('google4592d35fbff692f1.html','utf8').trim(),'google-site-verification: google4592d35fbff692f1.html');
+execFileSync(process.execPath,['scripts/year-end-numeric-input.mjs']);
 execFileSync(process.execPath,['scripts/sitemap.mjs'],{stdio:'inherit'});console.log('SEO and ownership verification tests passed');
 
 // Run the new calculator regression under the existing CI entry point.

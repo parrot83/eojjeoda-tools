@@ -1,4 +1,6 @@
+import {bindNumeric, readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {diaperPlan} from './logic.mjs?v=1.4';
+bindNumericFields();
 const $=id=>document.getElementById('dp-'+id);
 const node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
 const fmt=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>fmt(n)+'원',dec=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:2});
@@ -19,9 +21,9 @@ function productFields(plan,key,title){
  const grid=node('div','','product-fields');
  for(const [field,label,min,max] of [['name','제품명',0,0],['packs','구매 팩 수',1,1000],['perPack','팩당 매수',1,10000],['price','할인 후 상품 결제금액 (원)',0,100000000],['shipping','별도 배송비 (원)',0,100000000]]){
   const box=node('div','',field==='name'?'wide':'');const id='dp-'+plan.name+'-'+key+'-'+field;const lab=node('label',label);lab.htmlFor=id;
-  const input=node('input');input.id=id;input.type=field==='name'?'text':'number';input.value=p[field];input.autocomplete='off';
-  if(field==='name')input.maxLength=100;else{input.inputMode='numeric';input.min=min;input.max=max;input.step=1;}
-  input.addEventListener('input',()=>{p[field]=input.value;render();});input.addEventListener('change',()=>{if(shareText)track('calculate_result');});box.append(lab,input);grid.append(box);
+  const input=node('input');input.id=id;input.type='text';input.value=p[field];input.autocomplete='off';
+  if(field==='name')input.maxLength=100;else{input.inputMode='numeric';input.min=min;input.max=max;input.step=1;bindNumeric(input,{grouping:['price','shipping'].includes(field)});}
+  input.addEventListener('input',()=>{p[field]=readNumeric(input);render();});input.addEventListener('change',()=>{if(shareText)track('calculate_result');});box.append(lab,input);grid.append(box);
  }
  wrap.append(grid);return wrap;
 }
@@ -39,7 +41,7 @@ function inputProduct(p){return {name:p.name,packs:num(p.packs,1,1000,'팩 수')
 function render(){
  shareText='';$('copy').disabled=true;$('share').disabled=true;$('status').textContent='';$('fallback').hidden=true;$('results').replaceChildren();$('saving').textContent='';$('summary').textContent='';
  try{
-  const people=num($('kids').value,1,99,'아이 수'),day=num($('day').value,0,99,'낮 사용량'),night=num($('night').value,0,99,'밤 사용량');
+  const people=num(readNumeric($('kids')),1,99,'아이 수'),day=num(readNumeric($('day')),0,99,'낮 사용량'),night=num(readNumeric($('night')),0,99,'밤 사용량');
   if(day+night>99)throw Error('1명당 하루 총 사용량은 99장 이하로 입력하세요.');
   $('summary').textContent='하루 '+fmt(people*(day+night))+'장 · 한 달 '+fmt(people*(day+night)*30)+'장';
   const rows=plans.map(p=>({name:p.name,...diaperPlan({people,day,night,mode:p.mode,dayProduct:inputProduct(p.dayProduct),nightProduct:p.mode==='split'?inputProduct(p.nightProduct):null})}));
@@ -65,7 +67,7 @@ async function copy(){if(!shareText)return;try{await navigator.clipboard.writeTe
 try{
  const response=await fetch('./presets.json?v=1.4');if(!response.ok)throw Error('가격 데이터 로드 실패');presets=(await response.json()).products;plans=defaults();draw();render();
  for(const id of ['kids','day','night']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{if(shareText)track('calculate_result');});}
- document.querySelectorAll('[data-usage]').forEach(b=>b.addEventListener('click',()=>{$('day').value=Number(b.dataset.usage)-1;$('night').value=1;render();if(shareText)track('calculate_result');}));
- $('reset').disabled=false;$('reset').addEventListener('click',()=>{$('kids').value=2;$('day').value=7;$('night').value=1;plans=defaults();draw();render();});
+ document.querySelectorAll('[data-usage]').forEach(b=>b.addEventListener('click',()=>{setNumeric($('day'),Number(b.dataset.usage)-1);setNumeric($('night'),1);render();if(shareText)track('calculate_result');}));
+ $('reset').disabled=false;$('reset').addEventListener('click',()=>{setNumeric($('kids'),2);setNumeric($('day'),7);setNumeric($('night'),1);plans=defaults();draw();render();});
  $('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!shareText)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:shareText});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});
 }catch(e){$('error').textContent='계산기를 불러오지 못했습니다. 새로고침해 주세요.';}

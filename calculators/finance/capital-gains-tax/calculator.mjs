@@ -1,8 +1,10 @@
+import {readNumeric, setNumeric, bindNumericFields} from '../../../assets/js/numeric-input.mjs?v=1';
 import {estimate} from './logic.mjs?v=1.13';
+bindNumericFields();
 const $=id=>document.getElementById('cg-'+id),won=v=>v.toLocaleString('ko-KR')+'원',track=n=>window.eojjeodaTrack?.(n,'capital_gains_tax');
 let p,share='';
 function row(root,label,value){const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');d.className='compare-top';a.textContent=label;b.textContent=value;d.append(a,b);root.append(d);}
-function val(id){const v=$(id).value.trim();return v===''?NaN:Number(v);}
+function val(id){const v=readNumeric($(id));return v===''?NaN:Number(v);}
 function render(){share='';$('copy').disabled=$('share').disabled=true;$('results').replaceChildren();$('fallback').hidden=true;$('status').textContent='';
  try{const x={buy:val('buy')*10000,sell:val('sell')*10000,expenses:val('expenses')*10000,acquired:$('acquired').value,sold:$('sold').value,residence:val('residence'),eligible:$('eligible').checked,unrelated:$('unrelated').checked};const r=estimate(x,p);$('error').textContent='';
  const root=$('results');
@@ -14,6 +16,6 @@ function render(){share='';$('copy').disabled=$('share').disabled=true;$('result
 async function copy(){if(!share)return;try{await navigator.clipboard.writeText(share);track('copy_result');$('status').textContent='복사했습니다.';}catch{$('fallback').hidden=false;$('fallback').value=share;$('fallback').focus();$('fallback').select();$('status').textContent='직접 복사해 주세요.';}}
 try{const res=await fetch('./policy.json?v=1.13');if(!res.ok)throw Error();p=await res.json();
  for(const id of ['buy','sell','expenses','acquired','sold','residence','eligible','unrelated']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{render();if(share)track('calculate_result');});}
- for(const [id,buy,sell] of [['p15',70000,150000],['p20',100000,200000],['p25',120000,250000]])$(id).addEventListener('click',()=>{$('buy').value=buy;$('sell').value=sell;$('expenses').value=0;$('acquired').value='2016-01-01';$('sold').value='2027-01-02';$('residence').value=10;render();track('preset_change');});
+ for(const [id,buy,sell] of [['p15',70000,150000],['p20',100000,200000],['p25',120000,250000]])$(id).addEventListener('click',()=>{setNumeric($('buy'),buy);setNumeric($('sell'),sell);setNumeric($('expenses'),0);$('acquired').value='2016-01-01';$('sold').value='2027-01-02';setNumeric($('residence'),10);render();track('preset_change');});
  $('copy').addEventListener('click',copy);$('share').addEventListener('click',async()=>{if(!share)return;if(!navigator.share){await copy();return;}try{await navigator.share({text:share});track('share_result');}catch(e){if(e.name!=='AbortError')await copy();}});render();
 }catch{$('error').textContent='정책 데이터를 불러오지 못했습니다. 새로고침해 주세요.';}

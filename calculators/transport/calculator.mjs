@@ -1,4 +1,6 @@
+import {readNumeric, setNumeric, bindNumericFields} from '../../assets/js/numeric-input.mjs?v=1';
 import {calculate} from './logic.mjs?v=1.2.1';
+bindNumericFields();
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ko-KR')+'원';
 const ids=['rate','fixed','refund','monthly','annual','net','gg'];
@@ -9,7 +11,7 @@ try {
  let shareText='';
  function render(){
   shareText='';$('copy-result').disabled=true;$('share-result').disabled=true;$('share-status').textContent='';$('share-fallback').hidden=true;
-  const c=Number($('cost').value), n=Number($('count').value);
+  const c=Number(readNumeric($('cost'))), n=Number(readNumeric($('count')));
   const invalidCost=$('cost').value===''||c>1000000||!Number.isSafeInteger(c)||c<0;
   const invalidCount=$('count').value===''||!Number.isInteger(n)||n<1||n>99;
   $('cost').setAttribute('aria-invalid',String(invalidCost));
@@ -36,12 +38,12 @@ try {
  $('cost').addEventListener('input',render);
  $('cost').addEventListener('change',interaction);
  $('slider').addEventListener('change',interaction);
- $('slider').addEventListener('input',()=>{$('cost').value=$('slider').value;render()});
+ $('slider').addEventListener('input',()=>{setNumeric($('cost'),$('slider').value);render()});
  $('count').addEventListener('input',render);
  $('count').addEventListener('change',interaction);
  $('eligible').addEventListener('change',()=>{render();interaction()});
- document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{$('cost').value=b.dataset.cost;render();interaction()}));
- $('reset').addEventListener('click',()=>{$('cost').value=50000;$('count').value=2;$('eligible').checked=true;render()});
+ document.querySelectorAll('[data-cost]').forEach(b=>b.addEventListener('click',()=>{setNumeric($('cost'),b.dataset.cost);render();interaction()}));
+ $('reset').addEventListener('click',()=>{setNumeric($('cost'),50000);setNumeric($('count'),2);$('eligible').checked=true;render()});
  async function copy(){
   if(!shareText)return;
   try{await navigator.clipboard.writeText(shareText);track('copy_result');$('share-status').textContent='계산 결과를 복사했습니다.';}
