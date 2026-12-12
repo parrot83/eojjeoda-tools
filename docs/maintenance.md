@@ -71,3 +71,7 @@ https://parrot83.github.io/eojjeoda-tools/calculators/finance/net-worth/ 신규.
 ## v1.15 청년미래적금
 
 https://parrot83.github.io/eojjeoda-tools/calculators/finance/youth-future-savings/ 신규. 2026-12-04 확인, 12.3 금융위 확정예산 원문 2027 일반 6% 소득요건 폐지, 우대 15%, 지방 중소기업 25%, 기존 가입자 소급 2027 1분기 추진. 세부 자격·재심사·비과세·소급 지급일 미확정. 2026 기여금 미지급/6/12 및 2027 6/15/25 비교, 36개월 동일 납입 1천~50만원, 본인 단리 36~1개월, 기여금 이자 기본 제외 또는 5%·1개월 후 입금 가정 35~0개월, 비과세/15.4% 가정. 누적 인정 납입액×양의 기여율 차이, 만기액 중복 합산 금지. 소급분 이자·개별 가입심사·중도해지 제외. policy.json/logic/UI/tests 함께 갱신. GA4 youth_future_savings, 입력값 미전송, 동의 상태 유지, 공통 자산 v1.15, SEO CI 테스트 추가. 기존 로직 및 인증 파일 유지.
+
+## v1.16 주담대 갈아타기 계산기
+
+https://parrot83.github.io/eojjeoda-tools/calculators/finance/mortgage-refinance/ 신규. 원리금균등/원금균등, 기존 잔액과 신규 만기, 실제 중도상환수수료·기타 본인 부담 비용 직접 입력, 동일 비교시점 잔액/누적 이자/순절감액과 최초·지속 비용 회수월. 0~20% 연 명목금리/1~600개월, 1~1,000,000만원 잔액, 0~100억원 각 비용, 선택적 단일 금리 변경 월/증감폭. 일할·거치·추가 상환·세금·기회비용·은행 심사 제외. GA4 mortgage_refinance, 입력/결과 미전송, 기존 동의/쿠키 유지. 공통 자산 v1.16 참조 갱신, 기존 숫자 입력 모듈 불변. SEO CI에서 신규 로직 테스트/구문 검사. 실제 검토 승인 및 GitHub Pages 확인 전 블로그에 링크 금지.

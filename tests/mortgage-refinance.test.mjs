@@ -1,0 +1,36 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {payment,schedule,compare,LIMITS} from '../calculators/finance/mortgage-refinance/logic.mjs';
+const base={principal:300000000,oldRate:5.2,newRate:4.7,oldMonths:300,newMonths:300,oldMethod:'equal_payment',newMethod:'equal_payment',fee:1000000,otherCost:0,horizon:60};
+const eq=(a,b,tol=.01)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b} (tol ${tol})`);
+const loan=(over={})=>({principal:100000000,rate:5,months:360,method:'equal_payment',...over});
+const run=over=>compare({...base,...over});
+for(const [p,r,n,expected] of [[1e8,4.34,360,497223],[3e8,4.5,360,1520056],[5e8,5,360,2684108],[3e8,6,360,1798652]])test(`blog payment ${p}/${r}/${n}`,()=>assert.equal(Math.round(payment(p,r,n)),expected));
+test('zero rate',()=>eq(payment(12000000,0,12),1000000));
+test('one month full repayment',()=>{const s=schedule(loan({months:1,rate:12}));eq(s[0].payment,101000000);assert.equal(s[0].balance,0)});
+test('reference fixed annuity',()=>{const r=run({});eq(r.old[0].payment,1788904.55544413);eq(r.next[0].payment,1701735.81858806);eq(r.year.gross,1496088.38220239);eq(r.selected.net,6359802.09236907);eq(r.end.net,25150621.05682144);assert.equal(r.firstRecovery,9);assert.equal(r.sustainedRecovery,9);assert.ok(r.rows[7].net<0&&r.rows[8].net>0)});
+test('equal principal independent analytical total',()=>{const p=100000000,n=360,r=5/1200,s=schedule(loan({method:'equal_principal'}));eq(s[0].principal,p/n);eq(s[0].payment,p/n+p*r);eq(s.at(-1).cumulativeInterest,p*r*(n+1)/2);assert.equal(s.at(-1).balance,0)});
+test('equal rates and positive cost no recovery',()=>{const r=run({newRate:base.oldRate});eq(r.end.net,-base.fee);assert.equal(r.firstRecovery,null);assert.equal(r.sustainedRecovery,null)});
+test('equal rates zero cost no positive saving',()=>{const r=run({newRate:base.oldRate,fee:0});eq(r.end.net,0);assert.equal(r.firstRecovery,null)});
+test('higher new rate no recovery',()=>{const r=run({newRate:6,fee:0});assert.ok(r.initialPaymentDelta<0&&r.end.net<0);assert.equal(r.firstRecovery,null)});
+test('zero cost lower rate positive from month one',()=>{const r=run({fee:0});assert.equal(r.firstRecovery,1);assert.equal(r.sustainedRecovery,1)});
+test('other costs counted once',()=>{const a=run({}),b=run({otherCost:250000});eq(a.year.net-b.year.net,250000);eq(b.cost,1250000);eq(b.selected.newPaid-a.selected.newPaid,250000)});
+test('longer maturity can lower payment but raise total cost',()=>{const r=run({oldMonths:120,newMonths:480,newRate:4.7});assert.ok(r.initialPaymentDelta>0);assert.ok(r.end.net<0);assert.ok(r.selected.newBalance>r.selected.oldBalance)});
+test('shorter maturity may raise payment while saving interest',()=>{const r=run({oldMonths:360,newMonths:120});assert.ok(r.initialPaymentDelta<0&&r.end.net>0)});
+test('equal time balance reconciliation',()=>{const r=run({oldMonths:120,newMonths:360,horizon:240});eq(r.selected.oldPaid+r.selected.oldBalance-(r.selected.newPaid+r.selected.newBalance),r.selected.net);assert.equal(r.selected.oldBalance,0);assert.equal(r.selected.oldPayment,0)});
+test('comparison after both maturities',()=>{const r=run({oldMonths:12,newMonths:24,horizon:600});assert.equal(r.selected.month,600);eq(r.selected.net,r.end.net);assert.equal(r.selected.oldPayment,0);assert.equal(r.selected.newPayment,0)});
+test('rate shock exact month and repricing',()=>{const s=schedule(loan({changeMonth:7,delta:0.5}));assert.equal(s[5].rate,5);assert.equal(s[6].rate,5.5);eq(s[6].interest,s[5].balance*5.5/1200);eq(s[6].payment,payment(s[5].balance,5.5,354));eq(s[7].payment,s[6].payment);assert.equal(s.at(-1).balance,0)});
+test('equal principal repricing does not change principal',()=>{const s=schedule(loan({method:'equal_principal',changeMonth:2,delta:-2}));eq(s[0].principal,s[1].principal);eq(s[1].interest,s[0].balance*3/1200)});
+test('shock at first payment',()=>{const s=schedule(loan({changeMonth:1,delta:-5}));eq(s[0].payment,1e8/360);eq(s.at(-1).cumulativeInterest,0)});
+test('shock after payoff not applied',()=>{const s=schedule(loan({months:12,changeMonth:13,delta:20}));assert.equal(s.at(-1).rate,5)});
+test('disabled scenario ignores hidden values',()=>{const r=run({scenario:false,oldDelta:-20,newDelta:NaN,changeMonth:NaN});eq(r.end.net,run({}).end.net)});
+test('scenario crossing and reversal',()=>{const r=run({fee:0,scenario:true,changeMonth:25,oldDelta:0,newDelta:8});assert.equal(r.firstRecovery,1);assert.equal(r.sustainedRecovery,null);assert.equal(r.firstRecoveryReversed,true);assert.ok(r.end.net<0)});
+test('maximum bounds and finite results',()=>{const r=run({principal:LIMITS.principal,oldRate:20,newRate:0,oldMonths:600,newMonths:600,fee:LIMITS.cost,otherCost:LIMITS.cost,horizon:600});assert.ok(Number.isFinite(r.end.net));assert.equal(r.old.at(-1).balance,0);assert.equal(r.next.at(-1).balance,0)});
+for(const [k,v] of [['principal',0],['principal',-1],['principal',NaN],['principal',1.2],['principal',LIMITS.principal+1],['oldRate',-0.01],['newRate',20.1],['newRate',Infinity],['oldRate','5'],['oldMonths',0],['newMonths',601],['newMonths',2.5],['oldMethod','bullet'],['fee',-1],['otherCost',0.1],['horizon',0],['horizon',601]])test(`reject ${k}=${v}`,()=>assert.throws(()=>run({[k]:v}),RangeError));
+for(const [k,v] of [['changeMonth',0],['changeMonth',601],['oldDelta',-6],['newDelta',16]])test(`reject scenario ${k}=${v}`,()=>assert.throws(()=>run({scenario:true,[k]:v}),RangeError));
+// Independent closed-form oracle plus deterministic grid of cross-method and rate-shock cases.
+for(const method of ['equal_payment','equal_principal'])for(const p of [1,1e8,5e8,1e10])for(const r of [0,.001,3.141,20])for(const n of [1,12,120,600])test(`grid ${method}/${p}/${r}/${n}`,()=>{
+ const a=schedule({principal:p,rate:r,months:n,method});const monthly=r/1200;
+ const oracle=method==='equal_principal'?p*monthly*(n+1)/2:monthly===0?0:n*p*monthly/(1-Math.pow(1+monthly,-n))-p;
+ eq(a.at(-1).cumulativeInterest,oracle,Math.max(.2,p*2e-9));eq(a.reduce((t,x)=>t+x.principal,0),p,Math.max(.01,p*1e-12));assert.equal(a.at(-1).balance,0);assert.ok(a.every(x=>x.balance>=0&&x.interest>=0&&Number.isFinite(x.payment)));for(let i=1;i<a.length;i++)assert.ok(a[i].balance<=a[i-1].balance+1e-8);
+});
+for(const oldMethod of ['equal_payment','equal_principal'])for(const newMethod of ['equal_payment','equal_principal'])for(const newMonths of [12,240,600])for(const oldDelta of [-2,0,2])test(`shock conservation ${oldMethod}/${newMethod}/${newMonths}/${oldDelta}`,()=>{const r=run({oldMethod,newMethod,newMonths,scenario:true,changeMonth:7,oldDelta,newDelta:1});for(const t of r.rows){eq(t.oldPaid+t.oldBalance-t.newPaid-t.newBalance,t.net,.02);assert.ok(t.oldBalance>=0&&t.newBalance>=0)}if(r.firstRecovery!==null){assert.ok(r.rows[r.firstRecovery-1].net>=-1e-6);assert.ok(r.rows.slice(0,r.firstRecovery-1).every(t=>t.net<1e-6))}});
