@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {eventParams,safeReferrer,canonicalLocation,MEASUREMENT_ID,createGtag,pageId,classifySource,campaignFields,initAnalytics,CONSENT_KEY} from '../assets/js/analytics.mjs';
 assert.equal(MEASUREMENT_ID,'G-329TV8DKJS');
-const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit','salary','scholarship','child_fund','child_allowance','childcare_fee','capital_gains_tax','net_worth','youth_future_savings','mortgage_refinance','insurance_compare','auto_tax'];
+const ids=['transport','dry_tissue','diaper','parental_leave','rent_tax_credit','salary','scholarship','child_fund','child_allowance','childcare_fee','capital_gains_tax','net_worth','youth_future_savings','mortgage_refinance','insurance_compare','auto_tax','earned_income_credit'];
 for(const id of ids){for(const event of ['calculator_view','calculate_result','copy_result','share_result','preset_change','product_added'])assert.deepEqual(eventParams(event,id),{calculator_id:id});assert.deepEqual(eventParams('blog_click',id),{link_target:'naver_blog',page_id:id,calculator_id:id});}
 assert.deepEqual(eventParams('blog_click'),{link_target:'naver_blog'});
 assert.deepEqual(eventParams('calculator_link','root_home','diaper'),{page_id:'root_home',calculator_id:'diaper',link_target:'diaper'});
@@ -83,3 +83,10 @@ for(const saved of [null,'denied','granted']){
  for(const name of unrelatedCookies){assert(c.cookieNames.has(name),'unrelated cookie must be preserved: '+name);assert(!c.cookieWrites.some(x=>x.startsWith(name+'=')));}
 }
 console.log('GA4 existing v17 cookie identity and deny/withdraw regression passed');
+
+// EITC: the identifier is allowed; input and calculated values are not.
+assert.equal(pageId('/eojjeoda-tools/calculators/welfare/earned-income-credit/'),'earned_income_credit');
+assert.deepEqual(eventParams('calculate_result','earned_income_credit'),{calculator_id:'earned_income_credit'});
+assert.equal(eventParams('calculate_result','earned_income_credit:577500'),null);
+assert.deepEqual(eventParams('calculator_link','tools_home','earned_income_credit'),{page_id:'tools_home',calculator_id:'earned_income_credit',link_target:'earned_income_credit'});
+console.log('EITC analytics ID and parameter privacy assertions passed');

@@ -36,7 +36,7 @@ function checkStandaloneYearEndTax(s,p){
   // Pin the complete standalone build. A matching hash does not grant deployment approval.
   assert.equal(createHash('sha256').update(s).digest('hex'),'bfa4dc733fda040c4e7823f88a0f94f3f53e4c2c0a1ff8749252fbb7549413ad',p+': pinned standalone build');
 }
-for(const p of ['index.html','privacy/index.html',...walk('calculators')]){const s=readFileSync(p,'utf8');if(p.replaceAll('\\','/')==='calculators/finance/year-end-tax/index.html'){checkStandaloneYearEndTax(s,p);continue;}assert.match(s,/analytics\.mjs\?v=1\.18"/,p);assert.match(s,/common\.css\?v=1\.18(?:&amp;input=1)?"/,p);assert.match(s,/<title>[^<]+<\/title>/,p);assert.match(s,/<meta name="description" content="[^"]+"/,p);assert.match(s,/data-analytics-settings/,p);}
+for(const p of ['index.html','privacy/index.html',...walk('calculators')]){const s=readFileSync(p,'utf8');if(p.replaceAll('\\','/')==='calculators/finance/year-end-tax/index.html'){checkStandaloneYearEndTax(s,p);continue;}assert.match(s,/analytics\.mjs\?v=1\.19"/,p);assert.match(s,/common\.css\?v=1\.19(?:&amp;input=1)?"/,p);assert.match(s,/<title>[^<]+<\/title>/,p);assert.match(s,/<meta name="description" content="[^"]+"/,p);assert.match(s,/data-analytics-settings/,p);}
 assert.equal(readFileSync('google4592d35fbff692f1.html','utf8').trim(),'google-site-verification: google4592d35fbff692f1.html');
 execFileSync(process.execPath,['scripts/year-end-numeric-input.mjs']);
 execFileSync(process.execPath,['scripts/sitemap.mjs'],{stdio:'inherit'});console.log('SEO and ownership verification tests passed');
@@ -62,3 +62,9 @@ execFileSync(process.execPath,['--check','calculators/finance/insurance-compare/
 
 execFileSync(process.execPath,['--test','tests/auto-tax.test.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','calculators/finance/auto-tax/calculator.mjs'],{stdio:'inherit'});
+
+// EITC integrated regression; existing CI already invokes this file.
+execFileSync(process.execPath,['tests/earned-income-credit.test.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','calculators/welfare/earned-income-credit/calculator.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','calculators/welfare/earned-income-credit/logic.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['tests/earned-income-credit-integration.test.mjs'],{stdio:'inherit'});
