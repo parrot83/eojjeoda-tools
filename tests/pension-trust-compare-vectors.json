@@ -1,0 +1,1521 @@
+{
+  "status": "SPEC_ONLY_NOT_EXECUTED",
+  "amount_unit": "KRW",
+  "rate_unit": "percent_per_year",
+  "rounding": "half_away_from_zero_at_display_only",
+  "note": "고정 예상값. 유효 24건은 유리수 산술로 기대값 산출 및 주요 수치 대조. 무효 24건은 검증 명세; 실제 검증 함수 실행 아님. UI 비활성 값은 계산 전에 정규화하며 V18/V19는 활성/정규화 경계 위반 입력 시험. T20은 direct의 D/r 무시 확인.",
+  "cases": [
+    {
+      "id": "T01",
+      "description": "정부 예시",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4069933,
+          "cash_delta": 1885000,
+          "comparison_delta": 1329933,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 15959200
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "description": "직접 입력과 단순산식 동일",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "direct",
+        "R_direct": 1885000,
+        "D": 0,
+        "r": "0",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4069933,
+          "cash_delta": 1885000,
+          "comparison_delta": 1329933,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 15959200
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "description": "예치금과 보증금 0",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 0,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 0,
+          "G": 2740000,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 2740000,
+          "K": 2740000,
+          "cash_delta": 0,
+          "comparison_delta": 0,
+          "annual_cash_delta": 0,
+          "annual_comparison_delta": 0
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "description": "금리 0",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "0",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 0,
+          "G": 2740000,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 2740000,
+          "K": 2740000,
+          "cash_delta": 0,
+          "comparison_delta": 0,
+          "annual_cash_delta": 0,
+          "annual_comparison_delta": 0
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "description": "혼합 대출",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 100000000,
+        "i": "3.62",
+        "j": "4",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 84000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 333333,
+          "O": 253400,
+          "B": 2740000,
+          "H": 4291667,
+          "K": 4038267,
+          "cash_delta": 1551667,
+          "comparison_delta": 1298267,
+          "annual_cash_delta": 18620000,
+          "annual_comparison_delta": 15579200
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "description": "전액 대출",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 184000000,
+        "i": "0",
+        "j": "4",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 613333,
+          "O": 0,
+          "B": 2740000,
+          "H": 4011667,
+          "K": 4011667,
+          "cash_delta": 1271667,
+          "comparison_delta": 1271667,
+          "annual_cash_delta": 15260000,
+          "annual_comparison_delta": 15260000
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "description": "전세금 없음",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4625000,
+          "cash_delta": 1885000,
+          "comparison_delta": 1885000,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 22620000
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "description": "보증부 월세 및 비용",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "monthly",
+        "T": 50000000,
+        "L": 20000000,
+        "i": "3.62",
+        "j": "6",
+        "W": 800000,
+        "C0": 200000,
+        "C1": 100000
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 30000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 100000,
+          "O": 90500,
+          "B": 2540000,
+          "H": 3625000,
+          "K": 3534500,
+          "cash_delta": 1085000,
+          "comparison_delta": 994500,
+          "annual_cash_delta": 13020000,
+          "annual_comparison_delta": 11934000
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "description": "차이 음수",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 3000000
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 1625000,
+          "K": 1069933,
+          "cash_delta": -1115000,
+          "comparison_delta": -1670067,
+          "annual_cash_delta": -13380000,
+          "annual_comparison_delta": -20040800
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "description": "임대수익과 기회비용이 정확히 같아 경제적 차이 0",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "direct",
+        "R_direct": 100000,
+        "D": 0,
+        "r": "0",
+        "housing": "jeonse",
+        "T": 120000000,
+        "L": 0,
+        "i": "1",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 120000000,
+          "R": 100000,
+          "G": 2840000,
+          "I": 0,
+          "O": 100000,
+          "B": 2740000,
+          "H": 2840000,
+          "K": 2740000,
+          "cash_delta": 100000,
+          "comparison_delta": 0,
+          "annual_cash_delta": 1200000,
+          "annual_comparison_delta": 0
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "description": "자가 모드",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "owned",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4625000,
+          "cash_delta": 1885000,
+          "comparison_delta": 1885000,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 22620000
+        }
+      }
+    },
+    {
+      "id": "T12",
+      "description": "월세만",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "monthly",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 900000,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 3725000,
+          "K": 3725000,
+          "cash_delta": 985000,
+          "comparison_delta": 985000,
+          "annual_cash_delta": 11820000,
+          "annual_comparison_delta": 11820000
+        }
+      }
+    },
+    {
+      "id": "T13",
+      "description": "현재 비용 감소",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 500000,
+        "C1": 100000
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 555067,
+          "B": 2240000,
+          "H": 4525000,
+          "K": 3969933,
+          "cash_delta": 2285000,
+          "comparison_delta": 1729933,
+          "annual_cash_delta": 27420000,
+          "annual_comparison_delta": 20759200
+        }
+      }
+    },
+    {
+      "id": "T14",
+      "description": "큰 금액 상한",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 100000000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 10000000000,
+        "r": "20",
+        "housing": "jeonse",
+        "T": 10000000000,
+        "L": 5000000000,
+        "i": "20",
+        "j": "20",
+        "W": 0,
+        "C0": 100000000,
+        "C1": 100000000
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 5000000000,
+          "R": 166666667,
+          "G": 266666667,
+          "I": 83333333,
+          "O": 83333333,
+          "B": 0,
+          "H": 83333333,
+          "K": 0,
+          "cash_delta": 83333333,
+          "comparison_delta": 0,
+          "annual_cash_delta": 1000000000,
+          "annual_comparison_delta": 0
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "description": "소수 3자리 연율",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 100000000,
+        "r": "4.123",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 343583,
+          "G": 3083583,
+          "I": 0,
+          "O": 0,
+          "B": 2740000,
+          "H": 3083583,
+          "K": 3083583,
+          "cash_delta": 343583,
+          "comparison_delta": 343583,
+          "annual_cash_delta": 4123000,
+          "annual_comparison_delta": 4123000
+        }
+      }
+    },
+    {
+      "id": "T16",
+      "description": "정확 양의 0.5원 반올림",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 0,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 600,
+        "r": "1",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 1,
+          "G": 1,
+          "I": 0,
+          "O": 0,
+          "B": 0,
+          "H": 1,
+          "K": 1,
+          "cash_delta": 1,
+          "comparison_delta": 1,
+          "annual_cash_delta": 6,
+          "annual_comparison_delta": 6
+        }
+      }
+    },
+    {
+      "id": "T17",
+      "description": "정확 음의 0.5원 반올림",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 0,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 0,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 600,
+        "L": 0,
+        "i": "1",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 600,
+          "R": 0,
+          "G": 0,
+          "I": 0,
+          "O": 1,
+          "B": 0,
+          "H": 0,
+          "K": -1,
+          "cash_delta": 0,
+          "comparison_delta": -1,
+          "annual_cash_delta": 0,
+          "annual_comparison_delta": -6
+        }
+      }
+    },
+    {
+      "id": "T18",
+      "description": "잔액 0원과 연금 0원",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 0,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 0,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 0,
+          "G": 0,
+          "I": 0,
+          "O": 0,
+          "B": 0,
+          "H": 0,
+          "K": 0,
+          "cash_delta": 0,
+          "comparison_delta": 0,
+          "annual_cash_delta": 0,
+          "annual_comparison_delta": 0
+        }
+      }
+    },
+    {
+      "id": "T19",
+      "description": "직접 입력 0원",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "direct",
+        "R_direct": 0,
+        "D": 0,
+        "r": "0",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 0,
+          "G": 2740000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 2740000,
+          "K": 2184933,
+          "cash_delta": 0,
+          "comparison_delta": -555067,
+          "annual_cash_delta": 0,
+          "annual_comparison_delta": -6660800
+        }
+      }
+    },
+    {
+      "id": "T20",
+      "description": "직접 입력 모드 비활성 금액 무시",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "direct",
+        "R_direct": 1000000,
+        "D": 999000000,
+        "r": "20",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 184000000,
+          "R": 1000000,
+          "G": 3740000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 3740000,
+          "K": 3184933,
+          "cash_delta": 1000000,
+          "comparison_delta": 444933,
+          "annual_cash_delta": 12000000,
+          "annual_comparison_delta": 5339200
+        }
+      }
+    },
+    {
+      "id": "T21",
+      "description": "기회비용과 현금흐름 분리",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 120000000,
+        "L": 0,
+        "i": "5",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 120000000,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 500000,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4125000,
+          "cash_delta": 1885000,
+          "comparison_delta": 1385000,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 16620000
+        }
+      }
+    },
+    {
+      "id": "T22",
+      "description": "현금흐름 음수",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 0,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 0,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 0,
+        "L": 0,
+        "i": "0",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 100000
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 0,
+          "R": 0,
+          "G": 0,
+          "I": 0,
+          "O": 0,
+          "B": 0,
+          "H": -100000,
+          "K": -100000,
+          "cash_delta": -100000,
+          "comparison_delta": -100000,
+          "annual_cash_delta": -1200000,
+          "annual_comparison_delta": -1200000
+        }
+      }
+    },
+    {
+      "id": "T23",
+      "description": "비교액과 현금 차이가 반대 부호",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 100000000,
+        "r": "1",
+        "housing": "jeonse",
+        "T": 100000000,
+        "L": 0,
+        "i": "4",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 100000000,
+          "R": 83333,
+          "G": 2823333,
+          "I": 0,
+          "O": 333333,
+          "B": 2740000,
+          "H": 2823333,
+          "K": 2490000,
+          "cash_delta": 83333,
+          "comparison_delta": -250000,
+          "annual_cash_delta": 1000000,
+          "annual_comparison_delta": -3000000
+        }
+      }
+    },
+    {
+      "id": "T24",
+      "description": "금리 상한과 소액 대출",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 1,
+        "i": "3.62",
+        "j": "20",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "ok",
+        "display_won": {
+          "E": 183999999,
+          "R": 1885000,
+          "G": 4625000,
+          "I": 0,
+          "O": 555067,
+          "B": 2740000,
+          "H": 4625000,
+          "K": 4069933,
+          "cash_delta": 1885000,
+          "comparison_delta": 1329933,
+          "annual_cash_delta": 22620000,
+          "annual_comparison_delta": 15959200
+        }
+      }
+    },
+    {
+      "id": "V01",
+      "description": "P 빈칸",
+      "input": {
+        "pension_kind": "estimate",
+        "P": "",
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V02",
+      "description": "음수",
+      "input": {
+        "pension_kind": "estimate",
+        "P": -1,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V03",
+      "description": "금액 소수",
+      "input": {
+        "pension_kind": "estimate",
+        "P": "0.5",
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V04",
+      "description": "지수 표기",
+      "input": {
+        "pension_kind": "estimate",
+        "P": "1e6",
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V05",
+      "description": "잘못된 쉼표",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": "52,00,000",
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V06",
+      "description": "단위 문자",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": "5억원",
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V07",
+      "description": "NaN",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "NaN",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V08",
+      "description": "Infinity",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "Infinity",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V09",
+      "description": "연율 초과",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "20.001",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V10",
+      "description": "연율 소수 4자리",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.3501",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V11",
+      "description": "대출이 보증금보다 큼",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 184000001,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V12",
+      "description": "대출 금리 미입력",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 1000000,
+        "i": "3.62",
+        "j": "",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V13",
+      "description": "자기자본 기회비용률 미입력",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V14",
+      "description": "연금 상한 초과",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 100000001,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V15",
+      "description": "예치금 상한 초과",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 10000000001,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V16",
+      "description": "잘못된 선택값",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "other",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V17",
+      "description": "직접 입력값 누락",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "direct",
+        "R_direct": "",
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V18",
+      "description": "월세 모드 아닌데 활성 월세",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 100000,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V19",
+      "description": "자가 모드 보증금 활성값",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "owned",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V20",
+      "description": "연금 출처 누락",
+      "input": {
+        "pension_kind": "",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V21",
+      "description": "잘못된 유형",
+      "input": {
+        "pension_kind": "estimate",
+        "P": true,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V22",
+      "description": "음수 비용",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": -1
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V23",
+      "description": "예치 방식 금리 누락",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": 0,
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    },
+    {
+      "id": "V24",
+      "description": "현재 비용 누락",
+      "input": {
+        "pension_kind": "estimate",
+        "P": 2740000,
+        "mode": "deposit",
+        "R_direct": 0,
+        "D": 520000000,
+        "r": "4.35",
+        "housing": "jeonse",
+        "T": 184000000,
+        "L": 0,
+        "i": "3.62",
+        "j": "0",
+        "W": 0,
+        "C0": "",
+        "C1": 0
+      },
+      "expect": {
+        "status": "invalid",
+        "result_enabled": false,
+        "copy_enabled": false,
+        "share_enabled": false
+      }
+    }
+  ]
+}

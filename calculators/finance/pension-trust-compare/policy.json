@@ -1,0 +1,46 @@
+{
+  "status": "ANNOUNCED_NOT_STARTED",
+  "verified_on": "2026-12-17",
+  "effective_announced": "2027-01-01",
+  "source": {
+    "title": "안심신탁 월세도 받고 주택연금도 받으세요",
+    "publisher": "국토교통부·금융위원회·HUG·HF",
+    "sha256": "60c2083b805bbadb22f3dfbdc573e1f6e1acbf2a1f5145fc6b022b4270103fab",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794222",
+    "pages": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "example": {
+    "pension_kind": "estimate",
+    "P": 2740000,
+    "mode": "deposit",
+    "R_direct": 1885000,
+    "D": 520000000,
+    "r": "4.35",
+    "housing": "jeonse",
+    "T": 184000000,
+    "L": 0,
+    "i": "3.62",
+    "j": "0",
+    "W": 0,
+    "C0": 0,
+    "C1": 0
+  },
+  "limits": {
+    "monthly_won": 100000000,
+    "capital_won": 10000000000,
+    "annual_percent": 20,
+    "rate_decimals": 3
+  },
+  "example_rates_not_policy": true,
+  "links": {
+    "hf": "https://bank.hf.go.kr/",
+    "hug": "https://www.khug.or.kr/html/popup/index.html"
+  }
+}
