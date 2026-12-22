@@ -15,7 +15,7 @@ function render(){
  }catch(e){$('error').textContent=e.message;}
 }
 async function copy(){if(!shareText)return;try{await navigator.clipboard.writeText(shareText);track('copy_result');$('status').textContent='복사했습니다.';}catch{$('fallback').hidden=false;$('fallback').value=shareText;$('fallback').focus();$('fallback').select();$('status').textContent='아래 내용을 직접 복사하세요.';}}
-try{const res=await fetch('./policy.json?v=1.9');if(!res.ok)throw Error();policy=await res.json();
+try{const res=await fetch('./policy.json?v=1.21');if(!res.ok)throw Error();policy=await res.json();
  for(const id of ['old','new','count','order','multi','qualified','tuition1','tuition2','other1','other2']){$(id).addEventListener('input',render);$(id).addEventListener('change',()=>{if(shareText)track('calculate_result');});}
  $('map').addEventListener('click',()=>{$('new').value=map2026($('old').value,policy);render();if(shareText)track('preset_change');});
  $('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries({old:'5',new:'na',count:2,order:1,tuition1:350,tuition2:350,other1:0,other2:0}))$(k).dataset.numeric?setNumeric($(k),v):$(k).value=v;$('multi').checked=false;$('qualified').checked=true;render();});

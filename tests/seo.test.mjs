@@ -34,7 +34,7 @@ function checkStandaloneYearEndTax(s,p){
     'e4868fc75cf805ec287cf60a1b2b252dc3eae555c205bc70567a023993e6803f'
   ],p+': calculation, result adapter, policy and release contract match the deployed baseline');
   // Pin the complete standalone build. A matching hash does not grant deployment approval.
-  assert.equal(createHash('sha256').update(s).digest('hex'),'bfa4dc733fda040c4e7823f88a0f94f3f53e4c2c0a1ff8749252fbb7549413ad',p+': pinned standalone build');
+  assert.equal(createHash('sha256').update(s).digest('hex'),'2e2a7df542e98fc409f91c59cd8d676fc63d102c2925ed8122358e6eeb32dab0',p+': pinned standalone build');
 }
 for(const p of ['index.html','privacy/index.html',...walk('calculators')]){const s=readFileSync(p,'utf8');if(p.replaceAll('\\','/')==='calculators/finance/year-end-tax/index.html'){checkStandaloneYearEndTax(s,p);continue;}assert.match(s,/analytics\.mjs\?v=1\.20"/,p);assert.match(s,/common\.css\?v=1\.20(?:&amp;input=1)?"/,p);assert.match(s,/<title>[^<]+<\/title>/,p);assert.match(s,/<meta name="description" content="[^"]+"/,p);assert.match(s,/data-analytics-settings/,p);}
 assert.equal(readFileSync('google4592d35fbff692f1.html','utf8').trim(),'google-site-verification: google4592d35fbff692f1.html');
@@ -74,3 +74,5 @@ execFileSync(process.execPath,['--test','tests/pension-trust-compare.test.mjs'],
 execFileSync(process.execPath,['--check','calculators/finance/pension-trust-compare/app.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['--check','calculators/finance/pension-trust-compare/logic.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['tests/pension-trust-compare-integration.test.mjs'],{stdio:'inherit'});
+// Wording checks for the 2027-01-01 boundary.
+execFileSync(process.execPath,['--test','tests/new-year-2027.test.mjs'],{stdio:'inherit'});

@@ -12,7 +12,7 @@ check(eventParams('calculate_result',id+':2740000'),null);check(eventParams('unk
 check(eventParams('calculator_link','tools_home',id+'?P=1'),null);
 const html=read(path+'index.html'),js=read(path+'app.mjs');
 ok(html.includes('<link rel="canonical" href="'+url+'">'));ok(html.includes('common.css?v=1.20&amp;input=1'));ok(html.includes('analytics.mjs?v=1.20'));ok(html.includes('data-analytics-settings'));ok(html.includes('개인정보 및 분석 안내'));
-ok(!/name="robots"[^>]*noindex/.test(html));ok(html.includes('2027.01.01 시행 예정'));ok(html.includes('입력값이나 결과를 포함하지 않습니다'));
+ok(!/name="robots"[^>]*noindex/.test(html));ok(html.includes('2027.01.01부터 시행'));ok(html.includes('입력값이나 결과를 포함하지 않습니다'));
 ok(read('index.html').includes('href="'+path+'"'));ok(read('sitemap.xml').includes('<loc>'+url+'</loc>'));ok(read('privacy/index.html').includes('자기자본 기회비용률'));
 check(createHash('sha256').update(read(path+'logic.mjs')).digest('hex'),'3ea87f020ea6d6d2e2faafcfec62d83aff4780b7fd0b1ecda56487b9ee349dfc');
 check(createHash('sha256').update(read('tests/pension-trust-compare-vectors.json')).digest('hex'),'4bdf9f34f0fd45f3d4303ce251e51f0db1499b6df93040dc7f18e92d40d89ed9');
