@@ -76,3 +76,7 @@ execFileSync(process.execPath,['--check','calculators/finance/pension-trust-comp
 execFileSync(process.execPath,['tests/pension-trust-compare-integration.test.mjs'],{stdio:'inherit'});
 // Wording checks for the 2027-01-01 boundary.
 execFileSync(process.execPath,['--test','tests/new-year-2027.test.mjs'],{stdio:'inherit'});
+for(const [p,url] of [['calculators/baby/diaper/','https://sw0627.blogspot.com/2026/12/twins-diaper-cost-per-month.html'],['calculators/welfare/parental-leave/','https://sw0627.blogspot.com/2026/07/couple-parental-leave-benefits.html']]){
+  const s=readFileSync(new URL('../'+p+'index.html',import.meta.url),'utf8');
+  assert.equal(s.split('href="'+url+'"').length-1,1,p+': related post link');
+}
