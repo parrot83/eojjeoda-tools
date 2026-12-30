@@ -80,3 +80,6 @@ for(const [p,url] of [['calculators/baby/diaper/','https://sw0627.blogspot.com/2
   const s=readFileSync(new URL('../'+p+'index.html',import.meta.url),'utf8');
   assert.equal(s.split('href="'+url+'"').length-1,1,p+': related post link');
 }
+// Income tax bracket proposal (2026-12-29).
+execFileSync(process.execPath,['--test','tests/tax-bracket.test.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--check','calculators/finance/tax-bracket/calculator.mjs'],{stdio:'inherit'});
